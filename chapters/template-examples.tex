@@ -1,0 +1,54 @@
+% !TeX root = ../main.tex
+% Template examples (citations, units, figures, tables, code).
+% Not included in the thesis; copy snippets from here as needed.
+% To view them in the PDF, add \include{chapters/template-examples} to main.tex.
+
+\chapter{Template examples}
+\label{sec:examples}
+
+\paragraph{Citations and cross-references.}
+Cite with \verb|\cite{key}|~\cite{he2016deep, lamport1994latex}.
+Refer with \verb|\cref{label}|: see \cref{fig:example}, \cref{tab:example}, and \cref{eq:example}.
+Acronyms: the first use of \ac{CNN} expands; the second, \ac{CNN}, does not.
+
+\paragraph{Units.}
+Use \texttt{siunitx} for every quantity: \qty{9.81}{\metre\per\second\squared}, \qty{1.2(1)}{\kilo\gram}, \qtyrange{20}{25}{\celsius}, \num{123456.789}.
+
+\paragraph{Equations.}
+\begin{equation}
+  \label{eq:example}
+  \mathcal{L}(\vect{\theta}) = \frac{1}{N}\sum_{i=1}^{N} \bigl(y_i - f(\vect{x}_i;\vect{\theta})\bigr)^2
+\end{equation}
+
+\paragraph{Figures.}
+Store images in \texttt{figures/} and prefer vector formats (PDF) for plots.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{example-image-a} % replace with e.g. {results/loss.pdf}
+  \caption{An example figure. The caption describes what the reader should see.}
+  \label{fig:example}
+\end{figure}
+
+\paragraph{Tables.}
+\begin{table}[htbp]
+  \centering
+  \caption{An example table using \texttt{booktabs} and \texttt{siunitx} column alignment.}
+  \label{tab:example}
+  \begin{tabular}{l S[table-format=2.2] S[table-format=3.1]}
+    \toprule
+    {Method} & {Error (\unit{\percent})} & {Time (\unit{\second})} \\
+    \midrule
+    Baseline & 12.40 & 105.3 \\
+    Proposed &  8.15 &  98.7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Code.}
+\begin{lstlisting}[language=Python, caption={An example listing.}, label={lst:example}]
+def mse(y, y_hat):
+    return ((y - y_hat) ** 2).mean()
+\end{lstlisting}
+
+\paragraph{Drafting notes.}
+\todo{Remove these examples.} Notes appear in the margin; disable them for submission in \texttt{preamble/packages.tex}.

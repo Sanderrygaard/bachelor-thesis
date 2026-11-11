@@ -1,0 +1,47 @@
+% =====================================================================
+%  Bachelor's thesis — root file
+%  Build: latexmk (see .latexmkrc) or "Build LaTeX project" in VS Code
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{book}
+% For a printed, double-sided copy: replace "oneside" with "twoside,openright"
+
+\input{preamble/metadata}
+\input{preamble/packages}
+\input{preamble/macros}
+
+\addbibresource{references.bib}
+
+% Compile only selected chapters while drafting (faster builds):
+% \includeonly{chapters/02-materials-methods}
+
+\begin{document}
+
+% ---------------------------------------------------------------- front
+\frontmatter
+\input{frontmatter/titlepage}
+\input{frontmatter/acknowledgements}
+\input{frontmatter/abstract}
+
+
+
+\tableofcontents
+\listoffigures
+\listoftables
+\input{frontmatter/acronyms}
+
+% ----------------------------------------------------------------- main
+\mainmatter
+\include{chapters/01-introduction}
+\include{chapters/02-materials-methods}
+\include{chapters/03-results}
+\include{chapters/04-discussion}
+\include{chapters/05-conclusion}
+
+% ----------------------------------------------------------------- back
+\backmatter
+\printbibliography[heading=bibintoc]
+
+\appendix
+\include{appendices/A-supplementary}
+
+\end{document}

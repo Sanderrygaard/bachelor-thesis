@@ -1,0 +1,29 @@
+# Build output (PDF included — regenerate it, or attach it to a Git tag/release)
+build/
+
+# LaTeX auxiliary files (in case something builds outside build/)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lol
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+*.nav
+*.snm
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.bak
+*.sav
+*~
