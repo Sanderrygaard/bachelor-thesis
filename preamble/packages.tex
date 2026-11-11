@@ -16,6 +16,11 @@
 \setstretch{1.1}
 \usepackage[parfill]{parskip}         % space between paragraphs, no indent
 
+% --- Chapter headings: "1 Introduction" on one line ---------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{\thechapter}{1em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{1.5em}   % {left}{space above}{space below}
+
 % --- Maths and units --------------------------------------------------
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{siunitx}
