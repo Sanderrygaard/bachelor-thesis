@@ -19,6 +19,37 @@ For the Knock outs we are interested in three Tumour asociated antigens, NY-ESO-
 \section{Growing cells and making them ready}
 
 \section{KO protocol}
+The KO procedure was changed a few times througout the whole project, because we experienced low to no KO procentage.
 
+The KO protocol consists of two steps:
+
+1. gRNA Duplex Formation
+  - Mixing of 0.6 µL crRNA and 0.6 µL tracrRNA (both at 200 µM) + making 20% extra
+  - Incubate for 30 min at 37*C and cool down to RT
+
+2. RNP mix
+  - X µL PBS was added to the duplex from step 1
+  - x µL of cas9 (always kept on ice) added to the duplex at RT
+      - The CAS9 was added carefully and mixed by swirling
+The mix was incubated for 15 min at RT
+
+0.5 µL of elextroporation enhancer was added and mixed by swirling
+
+200.000 cells were added to a 96 well U-bottom plate in the layout wanted for the electroporation tube, and washed 1 time in PBS, by adding PBS and then spining down for 10 min at 100 xG at RT. The cells were resuspended in 20 µL P3 and then added to the 6µL RNP mix. From here the cells were transfered to the electroporation cuvette, making sure to remove any bubbles. The electroporation cuvette was inserted into the electroporation machine, with following program:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Electroporation program and buffer used for each cell line.}
+  \label{tab:electroporation}
+  \begin{tabular}{lll}
+    \toprule
+    Cell line & Program name & Buffer \\
+    \midrule
+    FM3    & CM137 & P3 \\
+    FM93/2 & CM137 & P3 \\
+    A375   & FF120 & P3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 Write the materials and methods chapter here.
