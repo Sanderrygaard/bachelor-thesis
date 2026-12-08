@@ -30,6 +30,7 @@
   group-separator  = {\,},
   group-minimum-digits = 4,
 }
+\DeclareSIUnit\molar{M}               % molar concentration: \qty{2}{\milli\molar} -> 2 mM
 
 % --- Figures and tables -----------------------------------------------
 \usepackage{graphicx}
@@ -43,6 +44,7 @@
 
 % --- Code listings ----------------------------------------------------
 \usepackage{xcolor}
+\usepackage{colortbl}                 % \rowcolor for shaded table rows
 \usepackage{listings}
 \lstset{
   basicstyle   = \ttfamily\small,

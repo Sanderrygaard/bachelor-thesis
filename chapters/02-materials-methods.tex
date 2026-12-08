@@ -16,7 +16,97 @@ List of methods:
 
 
 For the Knock outs we are interested in three Tumour asociated antigens, NY-ESO-1, PRAME, and GP100. Guides were designed using the tools CHOPCHOP and Benchling guide design, furthermore guide sequences were also taken from the Broad GPP human CRISPR knockout library Jacquere~\cite{addgene_jacquere, drepanos2026balancing}. Each gene were inputted into the chopchop or benchling, in chopchop the best candidate up-stream of the epitope sequence was chosen based on their own ranking which combines/evaluates the scores of on- and off-targets. In Benchling the ranking was done manually by evaluating the same on- and off-targets. From each of these cnadidate guides, two final guides were chosen, making sure that one came from the self designed guides, and the other one coming from the ADDgene KO library. Furthermore we made sure that these guides weren't overlapping.
+
+
 \section{Growing cells and making them ready}
+\subsection{Cell lines, media etc}
+The cell lines, media, and primers used in this project can be seen in \cref{tab:celllines-media}. All cell lines were cultured at 37\textdegree C in a 5 \% CO\textsubscript{2} atmosphere with 80\% relative humidity. All suspension and adherent cancer cell lines were cultured in R10 and split at confluence every second or third day. Adherent cells were split using trypsin EDTA (Gibco\textsuperscript{TM}, \#25200056).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Overview of cell lines, media, buffers, primers and KO guides used throughout the project.}
+  \label{tab:celllines-media}
+
+  % ---- Cell lines ----
+  \begin{tabularx}{\textwidth}{
+      >{\raggedright\arraybackslash}p{2.0cm}
+      >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}p{1.3cm}
+      >{\raggedright\arraybackslash}p{1.3cm}
+      >{\raggedright\arraybackslash}p{1.5cm}
+      >{\raggedright\arraybackslash}p{1.8cm}
+      >{\raggedright\arraybackslash}p{2.0cm}}
+    \toprule
+    \rowcolor{gray!25}\multicolumn{7}{l}{\textbf{Cell lines}} \\
+    \textit{Name} & \textit{Description} & \textit{Type} & \textit{Species} & \textit{Tissue} & \textit{Growth} & \textit{Reference} \\
+    \midrule
+    CD3 KO Jurkat & Jurkat cell line, blood, male with acute T cell leukaemia, CD3 locus knockout
+      & Cell line & Human & Blood & Suspension, RPMI & CVCL\_0065 \\ \addlinespace
+    HEK 293T & Foetal, female, embryonic kidney cells transfected with adenovirus 5 DNA
+      & Cell line & Human & Foetal kidney & Adherent, RPMI & CVCL\_0063 \\ \addlinespace
+    A375 & Malignant melanoma, female; NY-ESO-1\textsuperscript{+}, PRAME\textsuperscript{+}, gp100\textsuperscript{$-$}
+      & Cell line & Human & Skin & Adherent, RPMI & CRL-1619 \\ \addlinespace
+    FM3 & Malignant melanoma, female; gp100\textsuperscript{+}, PRAME\textsuperscript{+}, NY-ESO-1\textsuperscript{$-$}
+      & Cell line & Human & Skin & Adherent, RPMI & CVCL\_2046 \\ \addlinespace
+    FM93/2 & Malignant melanoma, sex of donor not reported
+      & Cell line & Human & Skin & Adherent, RPMI & CVCL\_C617 \\
+  \end{tabularx}
+
+  % ---- Media and buffers ----
+  \begin{tabularx}{\textwidth}{
+      >{\raggedright\arraybackslash}p{3.0cm}
+      >{\raggedright\arraybackslash}X}
+    \midrule
+    \rowcolor{gray!25}\multicolumn{2}{l}{\textbf{Media and buffers}} \\
+    \textit{Name} & \textit{Composition} \\
+    \midrule
+    FACS buffer & PBS, \qty{2}{\percent} heat-inactivated foetal bovine serum (Biowest, \#S1520) \\ \addlinespace
+    LB broth & \qty{25}{\gram\per\litre} LB broth (BD, \#244620) in Milli-Q water \\ \addlinespace
+    LB agar & \qty{5}{\gram\per\litre} yeast extract (Sigma-Aldrich, \#Y1625), \qty{10}{\gram\per\litre} tryptone (Gibco, \#211705), \qty{15}{\gram\per\litre} agar (Sigma-Aldrich, \#A1296), \qty{10}{\gram\per\litre} NaCl in Milli-Q water \\ \addlinespace
+    R10 & RPMI 1640 medium (Gibco, \#61870010), \qty{1}{\percent} penicillin--streptomycin \num{10000}~U/mL (Gibco, \#15140122), \qty{10}{\percent} heat-inactivated foetal bovine serum (Biowest, \#S1520) \\ \addlinespace
+    Sorting buffer & PBS, \qty{2}{\percent} FBS, \qty{2}{\milli\molar} EDTA, \qty{25}{\milli\molar} HEPES \\
+  \end{tabularx}
+
+  % ---- Primers ----
+  \begin{tabularx}{\textwidth}{
+      >{\raggedright\arraybackslash}p{7.3cm}
+      >{\raggedright\arraybackslash}X}
+    \midrule
+    \rowcolor{gray!25}\multicolumn{2}{l}{\textbf{Primers}} \\
+    \textit{Name} & \textit{Sequence (5$'$--3$'$)} \\
+    \midrule
+    PRAME\_fwd\_1    & \texttt{TCCAGTAGAGGTGCTCGTAGA} \\
+    PRAME\_rev\_1    & \texttt{ATGTGATACCATGCTTGGGGAC} \\ \addlinespace
+    PRAME\_fwd\_2    & \texttt{GAGGTCTGTGTTGGACCCTG} \\
+    PRAME\_rev\_2    & \texttt{ACGTGGGTCAGATTGCTCAG} \\ \addlinespace
+    GP100\_fwd\_1    & \texttt{CCTACCCCATGGAATGCCTC} \\
+    GP100\_rev\_1    & \texttt{CCACACCCTCCAACTCCAAG} \\ \addlinespace
+    NY-ESO-1\_fwd\_1 & \texttt{TGGGTGGGGTGTGCTACT} \\
+    NY-ESO-1\_rev\_1 & \texttt{CATGTAAGCCGTCCTCCTCC} \\
+  \end{tabularx}
+
+  % ---- KO guides ----
+  \begin{tabularx}{\textwidth}{
+      >{\raggedright\arraybackslash}p{3.0cm}
+      >{\raggedright\arraybackslash}p{4.0cm}
+      >{\raggedright\arraybackslash}X}
+    \midrule
+    \rowcolor{gray!25}\multicolumn{3}{l}{\textbf{KO guides}} \\
+    \textit{Gene} & \textit{ID} & \textit{Guide sequence (5$'$--3$'$)} \\
+    \midrule
+    PMEL/GP100 & GP100\_Addgene         & \texttt{CAATACTGGCAAGTTCTAGG} \\
+               & GP100\_Benchling       & \texttt{GTGACTGTCTACCATCGCCG} \\ \addlinespace
+    PRAME      & PRAME\_Addgene         & \texttt{GGGAAATGTAGGAAGATGCA} \\
+               & PRAME\_Chopchop        & \texttt{GCCGGCAGTTAGTTATTGAG} \\ \addlinespace
+    NY-ESO-1   & NY-ESO-1\_Chopchop     & \texttt{CATGCCTTTCGCGACACCCA} \\
+               & NY-ESO-1\_Addgene      & \texttt{AGCTGATGGAGAGCTGCAGT} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
 
 \section{KO protocol}
 The KO procedure was changed a few times througout the whole project, because we experienced low to no KO procentage.
