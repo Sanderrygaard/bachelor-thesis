@@ -14,14 +14,29 @@ This section is about the scope of cancer problems, how many does it affect, and
 
 
 \section{CRISPR-Cas9 KO technology}
-CRISPR-Cas9 is an efficient gene editing tool originally found in bacteria. The system provides the bacteria with adaptive immunity to viruses and plasmids. 
+CRISPR-Cas is an efficient gene editing tool originally found in bacteria. The system provides the bacteria with adaptive immunity to viruses and plasmids. It functions by having a CRISPR-asociated (Cas) endonuclease protein that binds a guide RNA which leads it to a specific site that is then cut.
+CRISPR-Cas (Clustered regularly interspaced palindromic repeats, CRISPR-associated) in its simplest form consists of a CRISPR array and a set of Cas proteins. The array encodes a non-coding RNA with two different parts: near identical palindromic repeats followed by a unique 'spacer' between the repeats. DNA is transcribed and cleaved so each crRNA contains one spacer and one repeat. The repeat duplexes with trans activating RNA (tracRNA) 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/crspr_type2_bac_func.pdf}
+    \caption{The type II CRISPR-Cas9 system of \textit{Streptococcus pyogenes}.
+    The tracrRNA, \textit{cas} genes and CRISPR array are transcribed. The
+    tracrRNA anti-repeat base-pairs with the pre-crRNA repeats, and RNase III
+    cleaves the duplex in the presence of Cas9 to release mature crRNAs. The
+    crRNA--tracrRNA--Cas9 complex recognises a protospacer next to an NGG PAM
+    and cleaves both DNA strands. Adapted from [source].}
+    \label{fig:crispr_type2}
+\end{figure}
+
+%that uses a RNA duplex, tracrRNA:crRNA, where crRNA contains a guide sequence that binds to the target DNA. The tracrRNA helps the RNA duplex binding to Cas9. From here the Cas9 has two endonuclease domains that cuts on each side of the double-stranded DNA (dsDNA). 
+There are three CRISPR-Cas system types (I, II, and III) which all use distinct mechanisms to recognise and cleave at a specific site. Type I and III use a large complex of Cas proteins, which is not ideal for introducing CRISPR-Cas into other cells. The type II system only uses one protein for RNA-guieded DNA recognition and cleavage, which is why this is the most used system for genome engineering \cite{doudna2014crispr}. 
 
 \section{Design of minibinders}
 
 \section{Aims and purpose}
 \label{sec:aims}
 State the purpose of the project and the specific aims or research questions.
-In this Lab we focus on making miBd'ers that target pMHCs. These miBd'ers will be used for different CAR setups, such as 3'rd gen CARs, LINK-CARs, STARs etc. These miBd'ers are unique in the sense that they can target pMHC as opposed to normal CARs with scfv's which normally targets surface antigens. This widens the target range, as only around 14\% of proteins are expressed on the surface \cite{bauschfluck2018surfaceome} \cite{klebanoff2023tcr}
+In this Lab we focus on making miBd'ers that target pMHCs. These miBd'ers will be used for different CAR setups, such as 3'rd gen CARs, LINK-CARs, STARs etc. These miBd'ers are unique in the sense that they can target pMHC as opposed to normal CARs with scfv's which normally targets surface antigens. This widens the target range, as only around 14\% of proteins are expressed on the surface \cite{bauschfluck2018surfaceome, klebanoff2023tcr}
 
 When testing these CAR setups antigen specificity is hugely important, here having proper negative controls e.g. having a cell line with the antigen knocked out is the best solution. Furthermore the miBd design needs to be benchmarked up against comparable designs/solutions, for this we focused on making a pMHC targeting scfv CAR, to have a good alternative solution to benchmark against.
 
