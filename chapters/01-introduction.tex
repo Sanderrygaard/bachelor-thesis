@@ -15,16 +15,17 @@ This section is about the scope of cancer problems, how many does it affect, and
 
 \section{CRISPR-Cas9 KO technology}
 CRISPR-Cas is an efficient gene editing tool originally found in bacteria. The system provides the bacteria with adaptive immunity to viruses and plasmids. It functions by having a CRISPR-asociated (Cas) endonuclease protein that binds a guide RNA which leads it to a specific site that is then cut.
-CRISPR-Cas (Clustered regularly interspaced palindromic repeats, CRISPR-associated) in its simplest form consists of a CRISPR array and a set of Cas proteins. The array encodes a non-coding RNA with two different parts: near identical palindromic repeats followed by a unique 'spacer' between the repeats. DNA is transcribed and cleaved so each crRNA contains one spacer and one repeat. The repeat duplexes with trans activating RNA (tracRNA) 
+
+The most popularly used CRIPSR-Cas system originates from \textit{Streptococcus pyogenes} where CRISPR-Cas (Clustered regularly interspaced palindromic repeats, CRISPR-associated) drives the gene editing. the CRISPR-Cas loci consist of a CRISPR array, up-stream tracRNA site and a set of Cas proteins. The CRISPR array encodes a non-coding RNA with two different parts: Palindromic repeats followed by a unique 'spacer' between the repeats. After transcription of the tracRNA site, Cas proteins, and CRISPR array, the tracRNA's antirepeat sequence binds with the pre-crRNA repeats when Cas9 is present RNase III cleaves the pre-crRNA, leaving it with one repeat bound to tracRNA and one spacer. The spacer acts as the guide for the CRISPR-Cas9 complex, which recognises a protospacer (same sequence as the spacer) next to a NGG protospacer adjacent motif (PAM). The guide binds to the complementary strand and the Cas9 cleaves both strands 3 nucleotides up-stream of the PAM sequence Figure~\ref{fig:crispr_type2}
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/crspr_type2_bac_func.pdf}
+    \includegraphics[width=\textwidth, trim=0mm 20mm 0mm 10mm, clip]{figures/crspr_type2_bac_func.pdf}
     \caption{The type II CRISPR-Cas9 system of \textit{Streptococcus pyogenes}.
     The tracrRNA, \textit{cas} genes and CRISPR array are transcribed. The
     tracrRNA anti-repeat base-pairs with the pre-crRNA repeats, and RNase III
     cleaves the duplex in the presence of Cas9 to release mature crRNAs. The
     crRNA--tracrRNA--Cas9 complex recognises a protospacer next to an NGG PAM
-    and cleaves both DNA strands. Adapted from [source].}
+    and cleaves both DNA strands.\cite{chyou2019tracrrna}} \textit{made in powerpoint.} 
     \label{fig:crispr_type2}
 \end{figure}
 
