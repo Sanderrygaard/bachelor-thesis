@@ -10,13 +10,26 @@ Introduce the field, the relevant background, and the problem this thesis addres
 This section is about the scope of cancer problems, how many does it affect, and what are the most common problems with treatment.
 
 
-\section{T cells}
+\section{T cells and immune system}
+The immune system is our bodies defense against infection. We are constantly exposed to microorganisms, many of these microorganisms cause disease, and still we rarely become sick. The mechanisms that recognise these pathogenic microbes can be categorised in two categories: (1) hard-wired responses that recognise parterns shared by many microbes that are not present in the host and (2) antigen-binding response that is specific for individual, unique foreign structures, antigens. The first mechanism is called the innate immune system and is the first responders in the immune system, whereas the second mechanism is called the adaptive immune system and is a more specific response, but requires activation by the innate immune system, therefore being the second immune response. The adaptive immune system consists of  B and T lymphocytes, where B cells produce antibodies that mainly bind surface and soluble antigens, and T cells recognise and respond to intracellular antigens presented by infected cells. The progenitors of B and T lymphocytes originate in the bone marrow, here the immature T lymphocytes migrate to the thymus, where they get fully developed into mature naive T lymphocytes, and from here they start circulating the body \cite{chaplin2010overview} \cite[Ch.~1]{murphy2022janeway}. 
+
+T lymphocytes can be further categorised into CD4\textsuperscript{+} T lymphocytes (helper T cells or T\textsubscript{H}) and CD8\textsuperscript{+} T lymphocytes (cytotoxic T lymphocytes or CTL), they are characterised by the expression of co-receptor CD4 or CD8. \Cite{sun2023tcells}
+
+\subsection{The T cell receptor}
+T cells recognise antigens through their T cell receptors (TCR's)
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/TCR.pdf}
+    \caption[The T cell receptor (TCR) complex.]{The T cell receptor (TCR) complex. The TCR $\alpha$ and $\beta$ chains, each with a variable (V) and constant (C) domain, associate with the CD3 signalling subunits, which carry ITAMs, and with the co-receptor CD4 or CD8. Created in biorender.com}
+    \label{fig:tcr}
+\end{figure}
 
 
 \section{CRISPR-Cas9 KO technology}
 CRISPR-Cas is an efficient gene editing tool originally found in bacteria. The system provides the bacteria with adaptive immunity to viruses and plasmids. It functions by having a CRISPR-asociated (Cas) endonuclease protein that binds a guide RNA which leads it to a specific site that is then cut.
 
-The most popularly used CRIPSR-Cas system originates from \textit{Streptococcus pyogenes} where CRISPR-Cas (Clustered regularly interspaced palindromic repeats, CRISPR-associated) drives the gene editing. the CRISPR-Cas loci consist of a CRISPR array, up-stream tracRNA site and a set of Cas proteins. The CRISPR array encodes a non-coding RNA with two different parts: Palindromic repeats followed by a unique 'spacer' between the repeats. After transcription of the tracRNA site, Cas proteins, and CRISPR array, the tracRNA's antirepeat sequence binds with the pre-crRNA repeats when Cas9 is present RNase III cleaves the pre-crRNA, leaving it with one repeat bound to tracRNA and one spacer. The spacer acts as the guide for the CRISPR-Cas9 complex, which recognises a protospacer (same sequence as the spacer) next to a NGG protospacer adjacent motif (PAM). The guide binds to the complementary strand and the Cas9 cleaves both strands 3 nucleotides up-stream of the PAM sequence Figure~\ref{fig:crispr_type2} \cite{chyou2019tracrrna}
+The most popularly used CRIPSR-Cas system originates from \textit{Streptococcus pyogenes} where CRISPR-Cas (Clustered regularly interspaced palindromic repeats, CRISPR-associated) drives the gene editing. the CRISPR-Cas loci consist of a CRISPR array, up-stream tracRNA site and a set of Cas proteins. The CRISPR array encodes a non-coding RNA with two different parts: Palindromic repeats followed by a unique 'spacer' between the repeats. After transcription of the tracRNA site, Cas proteins, and CRISPR array, the tracRNA's antirepeat sequence binds with the pre-crRNA repeats when Cas9 is present RNase III cleaves the pre-crRNA, leaving it with one repeat bound to tracRNA and one spacer. The spacer acts as the guide for the CRISPR-Cas9 complex, which recognises a protospacer (same sequence as the spacer) next to a NGG protospacer adjacent motif (PAM). The guide binds to the complementary strand and the Cas9 cleaves both strands 3 nucleotides up-stream of the PAM sequence Figure~\cref{fig:crispr_type2} \cite{chyou2019tracrrna}
 
 \begin{figure}[htbp]
     \centering
@@ -40,8 +53,7 @@ After the doublestranded cleavage there are two major pathways for DNA repair: N
 %that uses a RNA duplex, tracrRNA:crRNA, where crRNA contains a guide sequence that binds to the target DNA. The tracrRNA helps the RNA duplex binding to Cas9. From here the Cas9 has two endonuclease domains that cuts on each side of the double-stranded DNA (dsDNA). There are three CRISPR-Cas system types (I, II, and III) which all use distinct mechanisms to recognise and cleave at a specific site. Type I and III use a large complex of Cas proteins, which is not ideal for introducing CRISPR-Cas into other cells. The type II system only uses one protein for RNA-guieded DNA recognition and cleavage, which is why this is the most used system for genome engineering \cite{doudna2014crispr}. 
 
   
-
-\section{Design of minibinders}
+\section{pMHC centered scfv's}
 
 
 \section{Aims and purpose}
