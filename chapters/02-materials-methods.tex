@@ -15,10 +15,10 @@ List of methods:
 \section{KO guide design}
 
 
-For the Knock outs we are interested in three Tumour asociated antigens, NY-ESO-1, PRAME, and GP100. Guides were designed using the tools CHOPCHOP and Benchling guide design, furthermore guide sequences were also taken from the Broad GPP human CRISPR knockout library Jacquere~\cite{addgene_jacquere, drepanos2026balancing}. Each gene were inputted into the chopchop or benchling, in chopchop the best candidate up-stream of the epitope sequence was chosen based on their own ranking which combines/evaluates the scores of on- and off-targets. In Benchling the ranking was done manually by evaluating the same on- and off-targets. From each of these cnadidate guides, two final guides were chosen, making sure that one came from the self designed guides, and the other one coming from the ADDgene KO library. Furthermore we made sure that these guides weren't overlapping.
+For the Knock-outs (KOs) we are interested in three Tumour asociated antigens, NY-ESO-1, PRAME, and GP100. Guides were designed using the tools CHOPCHOP and Benchling guide design, furthermore guide sequences were also taken from the Broad GPP human CRISPR knockout library Jacquere~\cite{addgene_jacquere, drepanos2026balancing}. Each gene were inputted into the chopchop or benchling, in chopchop the best candidate up-stream of the epitope sequence was chosen based on their own ranking which combines/evaluates the scores of on- and off-targets. In Benchling the ranking was done manually by evaluating the same on- and off-targets. From each of these cnadidate guides, two final guides were chosen, making sure that one came from the self designed guides, and the other one coming from the ADDgene KO library. Furthermore we made sure that these guides weren't overlapping.
 
 
-\section{Growing cells and making them ready}
+\section{Growing cells}
 \subsection{Cell lines, media etc}
 The cell lines, media, and primers used in this project can be seen in \cref{tab:celllines-media}. All cell lines were cultured at 37\textdegree C in a 5 \% CO\textsubscript{2} atmosphere with 80\% relative humidity. All suspension and adherent cancer cell lines were cultured in R10 and split at confluence every second or third day. Adherent cells were split using trypsin EDTA (Gibco\textsuperscript{TM}, \#25200056).
 
@@ -109,7 +109,7 @@ The cell lines, media, and primers used in this project can be seen in \cref{tab
 
 
 \section{KO protocol}
-The KO procedure was changed a few times througout the whole project, because we experienced low to no KO procentage.
+The KO procedure was changed a few times througout the whole project, because we experienced low to no KO efficiency.
 
 The KO protocol consists of two steps:
 
@@ -142,3 +142,16 @@ The mix was incubated for 15 min at RT
   \end{tabular}
 \end{table}
 
+\section{CAR creation in JURKAT T Cells}
+\subsection{Making the FAB into an ScFv}
+Two different FABs were found, one for NY-ESO-1 and one for PRAME, for each fragment the VH and VL fragments of each FAB were linked together with a G4S linker, effectively creating a ScFv. The sequences were codon optimized using TWIST and ordered. Golden Gate assembly was done on a plasmid containing a CD8-leader, two costimulatory domains (41BB, CD3) and finally a transductionmarker tNGFR.
+
+\begin{figure}[htbp]
+    \centering
+    % trim = {left bottom right top}: crops the empty space around the drawing
+    \includegraphics[width=\textwidth, trim={10pt 255pt 20pt 145pt}, clip]{figures/SCFV FAB JURKAT genesetup.pdf}
+    \caption[Gene construct for CAR expression in Jurkat T cells.]{Gene construct for CAR expression in Jurkat T cells. The EF-1$\alpha$ promoter drives expression of a Kozak sequence, a CD8 leader (CD8L), the scFv cloning site flanked by BsmBI restriction sites, a linker with the CD8 transmembrane domain (CD8 TM), the 4-1BB and CD3 signalling domains, a T2A self-cleaving peptide and the transduction marker tNGFR.}
+    \label{fig:car-construct}
+\end{figure}
+
+NEBbridge\textregistered{} Golden Gate Assembly Kit BsmBI-V2 (NEB, #E1602) was used to insert the miBd constructs into the vector  xxx according to manufacturer's protocol. 
