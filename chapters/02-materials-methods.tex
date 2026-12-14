@@ -143,8 +143,13 @@ The mix was incubated for 15 min at RT
 \end{table}
 
 \section{CAR creation in JURKAT T Cells}
-\subsection{Making the FAB into an ScFv}
-Two different FABs were found, one for NY-ESO-1 and one for PRAME, for each fragment the VH and VL fragments of each FAB were linked together with a G4S linker, effectively creating a ScFv. The sequences were codon optimized using TWIST and ordered. Golden Gate assembly was done on a plasmid containing a CD8-leader, two costimulatory domains (41BB, CD3) and finally a transductionmarker tNGFR.
+\subsection{Overview of mammalian display testing (tetramer stain)}
+%did i use mammalian display?
+Screening of the two CAR constructs was done using flow cytometry
+
+\subsection{pMHC centered scFv - CAR vector design}
+Two different FABs were found, one for NY-ESO-1 and one for PRAME, for each fragment the VH and VL fragments of each FAB were linked together with a G4S linker, effectively creating a scFv. The sequences were codon optimized using TWIST and ordered as synthetic gene fragments with BsmBI restriction sites allowing for seamless incorporation with Golden Gate Assembly. Golden Gate assembly was done on a plasmid containing a CD8-leader, scFv cloning site, 41BB costimulatory domain, an activation domain CD3$\zeta$, T2A self-cleaving element, and transduction marker tNGFR \cref{fig:car-construct}. The T2A allows the transduction marker to be transcribed along with the genes of interest, effectively making separate proteins from a single mRNA. Transcription of this construct was driven by a strong constitutive promoter, EF-1$\alpha$. Furthermore the vector includes cPPT-CTS sequence and a Woodchuck Hepatitis Virus  (WHV) Post-transcriptional Regulatory Element (WPRE).
+
 
 \begin{figure}[htbp]
     \centering
@@ -154,4 +159,8 @@ Two different FABs were found, one for NY-ESO-1 and one for PRAME, for each frag
     \label{fig:car-construct}
 \end{figure}
 
-NEBbridge\textregistered{} Golden Gate Assembly Kit BsmBI-V2 (NEB, #E1602) was used to insert the miBd constructs into the vector  xxx according to manufacturer's protocol. 
+\subsection{CAR generation by Golden Gate assembly}
+NEBbridge\textregistered{} Golden Gate Assembly Kit BsmBI-V2 (NEB, \#E1602) was used to insert the scFv constructs into the vector  xxx according to manufacturer's protocol. The two vectors with the inserted scFvs were transformed into Stellar\texttrademark competent cells (Takara, \#636763) using heat shock according to manufacturer's protocol for transformation. Cells were plated on a 90mm LB agar plate with 50 µg/mL carbenicillin (Gibco\texttrademark, \#10177012) and incubated at 37\textdegree C overnight. Following incubation cells were scraped off the plates and collected using 20 mL LB broth (BD, \#244620) and the plasmids were extracted by Miniprep (quegen, \#27206) according to manufacturer's protocol. The yield was quantified by Nanodrop (Thermo Scientific NanoDrop 1000). Insertion of the scFv's was verified by PCR ()%insert primers here 
+of fragments from the construct followed by Sanger sequencing validation.
+
+\subsection{Virus production in HEK 293T cells}
