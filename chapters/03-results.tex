@@ -25,7 +25,7 @@ To have a proper system to test our labs miBd CARs against, we made two scFvs fr
 \end{figure}
 
 \subsection{tetramer staining of Jurkat CAR cells}
-Looking at figure for the NY-ESO-1 scFv TPR two points were chosen, the high one (41.4 \%) was a bit high where the low (12.7\%) was a bit low, so two was chosen for redundancy. We went on to do tetramer staining on our Jurkat CAR T cells, to see if they bind their target, and to check for specificity.
+Looking at figure for the NY-ESO-1 scFv TPR two points were chosen, the high one (41.4 \%) was a bit high where the low (12.7\%) was a bit low, so two was chosen for redundancy. The virus concentration required to land in the right range of transduction efficiency was 1:50 for NY-ESO-1 scFV TPR and Jurkat and 1:250 for PRAME scfv Jurkat, TPR and NY-ESO-1 scFv TPR. We went on to do tetramer staining on our Jurkat CAR T cells, to see if they bind their target, and to check for cross reactivity against the two other targets. After staining we ran flow cytometry on the stained cells \cref{fig:tetramer}.
 \begin{figure}[H]   % H = place exactly here
     \centering
     \includegraphics[width=0.85\textwidth]{figures/scfv_car_tetramer_staining.pdf}
@@ -33,6 +33,31 @@ Looking at figure for the NY-ESO-1 scFv TPR two points were chosen, the high one
     \label{fig:tetramer}
 \end{figure}
 
+\section{Knockout of antigen targets}
+In order to test the pMHC centered scFv CARs along with our labs different miBd CAR setups, we wanted to create relevant knock-out cell lines of the melanoma cell lines we are already testing on. These cell lines all express mCherry which enables us to do killing assays with our CARs which a good way of testing if there is any significant activation of the cells upon CAR-pMHC binding.
+\subsection{Design of knockout guides}
+\label{sec:ko-guide-design}
+Two guides were selected per target gene, with the reasoning that there was a higher chance of getting a good guide, if two was chosen rather than one. For each gene one of the guides were designed using either the tool CHOPCHOP or Benchling CRISPR guide tool \cite{labun2019chopchop, benchling2026}. The other guide for each gene was picked from the Broad GPP human knockout library Jacquere ~\cite{addgene_jacquere}.
 
 
-
+\begin{table}[htbp]
+  \centering
+  \caption[Provenance and predicted scores of the knockout guides.]{Provenance and predicted scores of the knockout guides. Exon numbers refer to the canonical Ensembl transcript (GRCh38). Cut position is the amino acid at the Cas9 cut site. On-target (Rule Set 2~\cite{doench2016}) and specificity~\cite{hsu2013} scores range from 0 to 100 and come from Benchling~\cite{benchling2026}.}
+  \label{tab:ko-guides}
+  \small
+  \begin{tabular}{@{}llllccc@{}}
+    \toprule
+    Gene & Guide & Source & Exon & Cut (aa) & On-target & Specificity \\
+    \midrule
+    \textit{PMEL}     & GP100\_Benchling   & Benchling           & 5/11 & 191     & 87.1 & 96.1    \\
+                      & GP100\_Addgene     & Jacquere            & 5/11 & 163     & 12.6 & 63.2   \\
+    \addlinespace
+    \textit{PRAME}    & PRAME\_Chopchop    & CHOPCHOP            & 6/6  & 328     & 63.3 & 46.7  \\
+                      & PRAME\_Addgene     & Jacquere            & 5/6  & 272     & 61.8 & 33.0 \\
+    \addlinespace
+    \textit{CTAG1A/B} & NY-ESO-1\_Chopchop & CHOPCHOP            & 2/3  & 98--99  & 60.2 & 47.2  \\
+                      & NY-ESO-1\_Addgene  & Jacquere            & 3/3  & 145     & 49.9 & 20.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\todo{Confirm the Benchling genome build (\cref{tab:ko-guides}).}
