@@ -108,6 +108,50 @@ The cell lines, media, and primers used in this project can be seen in \cref{tab
 
 
 
+
+
+\section{CAR creation in JURKAT T Cells}
+\subsection{Overview of mammalian display testing (tetramer stain)}
+%did i use mammalian display?
+Screening of the two CAR constructs was done using flow cytometry
+
+\subsection{pMHC targetting scFv - CAR vector design}
+Two different FABs were found, one for NY-ESO-1 and one for PRAME, for each fragment the VH and VL fragments of each FAB were linked together with a G4S linker, effectively creating a scFv. The sequences were codon optimized using TWIST and ordered as synthetic gene fragments with BsmBI restriction sites allowing for seamless incorporation with Golden Gate Assembly. Golden Gate assembly was done on a plasmid containing a CD8-leader, scFv cloning site, 41BB costimulatory domain, an activation domain CD3$\zeta$, T2A self-cleaving element, and transduction marker tNGFR \cref{fig:car-construct}. The T2A allows the transduction marker to be transcribed along with the genes of interest, effectively making separate proteins from a single mRNA. Transcription of this construct was driven by a strong constitutive promoter, EF-1$\alpha$. Furthermore the vector includes cPPT-CTS sequence and a Woodchuck Hepatitis Virus  (WHV) Post-transcriptional Regulatory Element (WPRE).
+
+
+\begin{figure}[htbp]
+    \centering
+    % trim = {left bottom right top}: crops the empty space around the drawing
+    \includegraphics[width=\textwidth, trim={10pt 255pt 20pt 145pt}, clip]{figures/SCFV FAB JURKAT genesetup.pdf}
+    \caption[Gene construct for CAR expression in Jurkat T cells.]{Gene construct for CAR expression in Jurkat T cells. The EF-1$\alpha$ promoter drives expression of a Kozak sequence, a CD8 leader (CD8L), the scFv cloning site flanked by BsmBI restriction sites, a linker with the CD8 transmembrane domain (CD8 TM), the 4-1BB and CD3 signalling domains, a T2A self-cleaving peptide and the transduction marker tNGFR.}
+    \label{fig:car-construct}
+\end{figure}
+
+\subsection{CAR generation by Golden Gate assembly}
+NEBbridge\textregistered{} Golden Gate Assembly Kit BsmBI-V2 (NEB, \#E1602) was used to insert the scFv constructs into the vector  xxx according to manufacturer's protocol. The two vectors with the inserted scFvs were transformed into Stellar\texttrademark competent cells (Takara, \#636763) using heat shock according to manufacturer's protocol for transformation. Cells were plated on a 90mm LB agar plate with 50 µg/mL carbenicillin (Gibco\texttrademark, \#10177012) and incubated at 37\textdegree C overnight. Following incubation cells were scraped off the plates and collected using 20 mL LB broth (BD, \#244620) and the plasmids were extracted by Miniprep (quegen, \#27206) according to manufacturer's protocol. The yield was quantified by Nanodrop (Thermo Scientific NanoDrop 1000). Insertion of the scFv's was verified by PCR ()%insert primers here 
+of fragments from the construct followed by Sanger sequencing validation.
+
+\subsection{Virus production in HEK 293T cells}
+\label{sec: virus production}
+
+Lentiviral transduction delivered the scFv-CAR constructs into Jurkat cells, and HEK 293T cells (ATCC, \#CRL-3216) served as the production platform for the virus. A third-generation packaging system consisting of pRSV-REV (Addgene, \#12253), pMDLg/p.RRE (Addgene, \#12251) and pMD2.G (Addgene, \#12259) was co-transfected with the transfer vector, which carries the lentiviral \textit{cis} elements and the scFv-CAR sequence, into HEK 293T cells at \qtyrange{80}{90}{\percent} confluency.
+
+Transfection used Lipofectamine\texttrademark{} 3000 (Invitrogen, \#L3000075) according to the manufacturer's protocol. In brief, one tube contained the plasmid DNA with P3000\texttrademark{} reagent in Opti-MEM\texttrademark{}, and a second tube contained Lipofectamine\texttrademark{} 3000 in Opti-MEM\texttrademark{}. The DNA mixture was added dropwise to the lipid mixture, and the complexes formed during \qty{15}{\minute} of incubation at room temperature (RT) before gentle addition to the HEK 293T cells.
+
+Virus-containing supernatant was harvested \qty{24}{\hour} and \qty{48}{\hour} after transfection and concentrated with Lenti-X\texttrademark{} Concentrator (Takara Bio, \#631232) according to the manufacturer's protocol. The concentrated virus was resuspended in sterile PBS, divided into single-use aliquots and stored immediately at \qty{-20}{\celsius}.
+
+\subsection{Viral transduction and titration in Jurkat cells}
+Each virus batch was titrated in CD3 KO Jurkat- and TPR Jurkat cells (Signosis, \#SL-0032) to determine its functional titre. The titration consisted of a fivefold serial dilution series. A 1:25 starting dilution contained \qty{4}{\micro\litre} virus in \qty{96}{\micro\litre} R10 (\qty{100}{\micro\litre} in total), and each subsequent dilution was prepared by transferring \qty{40}{\micro\litre} of the previous dilution into \qty{160}{\micro\litre} R10, giving 1:25, 1:125, 1:625, 1:3125, 1:15\,625 and 1:78\,125.
+
+Jurkat cells were diluted to \qty{0.8e6}{cells\per\milli\litre} and seeded in \qty{50}{\micro\litre} (\num{40000} cells) per well in a 96-well U-bottom plate. Each well then received \qty{50}{\micro\litre} of the corresponding virus dilution, which halved the virus concentration and gave final dilutions of 1:50, 1:250, 1:1250, 1:6250, 1:31\,250 and 1:156\,250. Later the same day, each well received an additional \qty{100}{\micro\litre} R10.
+
+Transduction efficiency was assessed by flow cytometry through staining of the transduction marker tNGFR together with a near-infrared (NIR) viability dye. From each condition, \num{100000} cells were transferred to a new well and washed twice in FACS buffer. The cells were stained with \qty{30}{\micro\litre} antibody mix containing anti-tNGFR (BUV395, 1:120) and NIR viability dye (1:1000) for \qty{20}{\minute} on ice in the dark.\todo{Add supplier and catalogue numbers for the anti-NGFR antibody and the NIR viability dye.} After washing, ArC\texttrademark{} negative beads (ArC\texttrademark{} Amine Reactive Compensation Bead Kit, Invitrogen, \#A10346) were added as a reference for the NIR dye. The cells were washed once more in FACS buffer, resuspended in \qty{100}{\micro\litre} FACS buffer and acquired on a BD FACSDiscover\texttrademark{} A8 spectral cytometer.\todo{Confirm the instrument and the analysis software (FlowJo?).} The analysis gated on live single cells and then on tNGFR\textsuperscript{+} cells to determine the transduction efficiency. The virus dilution that gave a transduction efficiency of \qtyrange{30}{40}{\percent} was selected for subsequent transductions, as this range keeps most transduced cells at a single integrated copy of the construct.
+
+\subsection{Production of pMHC tetramers}
+The pMHC tetramers were assembled from MHC monomers that had already been expressed and biotinylated. HLA-A*02:01 monomers carried the Y84C mutation, which stabilises the empty molecule~\cite{saini2019empty}, whereas HLA-A*01:01 monomers carried a photocleavable peptide.
+
+Peptides were diluted to \qty{400}{\milli\molar} and monomers to \qty{200}{\milli\gram\per\milli\litre} in PBS\todo{Check these concentrations: \si{\micro\molar} and \si{\micro\gram\per\milli\litre} are the usual orders of magnitude.} and mixed 1:1. Peptide exchange took place for \qty{30}{\minute} at RT for HLA-A*02:01, and under UV light (\qty{366}{\nano\metre}) for \qty{60}{\minute} at RT for HLA-A*01:01. Each \qty{100}{\micro\litre} of pMHC received \qty{9}{\micro\litre} streptavidin-PE (BioLegend, \#405204) or streptavidin-APC (BioLegend, \#405243), followed by \qty{30}{\minute} of incubation at \qty{4}{\celsius}. D-biotin (\qty{25}{\micro\molar}; Sigma-Aldrich) then blocked any free biotin-binding sites. The tetramers were stored at \qty{-20}{\celsius} in \qty{5}{\percent} glycerol and \qty{0.5}{\percent} BSA.
+
 \section{KO protocol}
 The KO procedure was changed a few times througout the whole project, because we experienced low to no KO efficiency.
 
@@ -142,25 +186,13 @@ The mix was incubated for 15 min at RT
   \end{tabular}
 \end{table}
 
-\section{CAR creation in JURKAT T Cells}
-\subsection{Overview of mammalian display testing (tetramer stain)}
-%did i use mammalian display?
-Screening of the two CAR constructs was done using flow cytometry
+\section{KO protocol}
+GP100, PRAME and NY-ESO-1 were knocked out by electroporation of the cell lines with Cas9 ribonucleoprotein (RNP) complexes. For each target gene, the two guides listed in \cref{tab:celllines-media} were combined in equal amounts.
 
-\subsection{pMHC centered scFv - CAR vector design}
-Two different FABs were found, one for NY-ESO-1 and one for PRAME, for each fragment the VH and VL fragments of each FAB were linked together with a G4S linker, effectively creating a scFv. The sequences were codon optimized using TWIST and ordered as synthetic gene fragments with BsmBI restriction sites allowing for seamless incorporation with Golden Gate Assembly. Golden Gate assembly was done on a plasmid containing a CD8-leader, scFv cloning site, 41BB costimulatory domain, an activation domain CD3$\zeta$, T2A self-cleaving element, and transduction marker tNGFR \cref{fig:car-construct}. The T2A allows the transduction marker to be transcribed along with the genes of interest, effectively making separate proteins from a single mRNA. Transcription of this construct was driven by a strong constitutive promoter, EF-1$\alpha$. Furthermore the vector includes cPPT-CTS sequence and a Woodchuck Hepatitis Virus  (WHV) Post-transcriptional Regulatory Element (WPRE).
+\paragraph{gRNA duplex formation.} Each lyophilised crRNA (\qty{2}{\nano\mole}) was resuspended in \qty{10}{\micro\litre} duplex buffer to \qty{200}{\micro\molar} and vortexed thoroughly.\todo{Confirm the supplier and catalogue numbers of the crRNA, tracrRNA and duplex buffer (IDT?).} For each KO condition, \qty{0.6}{\micro\litre} crRNA (\qty{200}{\micro\molar}) was mixed with \qty{0.6}{\micro\litre} tracrRNA (\qty{200}{\micro\molar}) with \qty{20}{\percent} extra volume, incubated for \qty{30}{\minute} at \qty{37}{\celsius} and left to cool to RT without being placed on ice.
 
+\paragraph{RNP assembly.} Each reaction contained \qty{1.2}{\micro\litre} gRNA duplex and \qty{3.3}{\micro\litre} PBS, to which \qty{1}{\micro\litre} Cas9 (\qty{50}{\micro\molar}, produced in-house) was added carefully and mixed by gentle swirling to avoid bubbles. The RNP complexes formed during \qty{15}{\minute} of incubation at RT. Addition of \qty{0.5}{\micro\litre} electroporation enhancer (\qty{200}{\micro\molar}) brought the final volume to \qty{6}{\micro\litre}, followed by at least \qty{1}{\minute} of incubation.
 
-\begin{figure}[htbp]
-    \centering
-    % trim = {left bottom right top}: crops the empty space around the drawing
-    \includegraphics[width=\textwidth, trim={10pt 255pt 20pt 145pt}, clip]{figures/SCFV FAB JURKAT genesetup.pdf}
-    \caption[Gene construct for CAR expression in Jurkat T cells.]{Gene construct for CAR expression in Jurkat T cells. The EF-1$\alpha$ promoter drives expression of a Kozak sequence, a CD8 leader (CD8L), the scFv cloning site flanked by BsmBI restriction sites, a linker with the CD8 transmembrane domain (CD8 TM), the 4-1BB and CD3 signalling domains, a T2A self-cleaving peptide and the transduction marker tNGFR.}
-    \label{fig:car-construct}
-\end{figure}
+\paragraph{Electroporation.} During RNP formation, the cells were detached with trypsin-EDTA, counted and transferred to a 96-well V-bottom plate at either \num{1.0e6} or \num{2.0e5} cells per electroporation, as the two experimental rounds used different cell numbers. The cells were washed once in PBS (\qty{200}{\xg}, \qty{10}{\minute}, RT) and resuspended in \qty{20}{\micro\litre} P3 buffer with supplement equilibrated to RT. Because P3 buffer is toxic to the cells, all subsequent steps were performed quickly. The \qty{6}{\micro\litre} RNP mix was added to the cells, and the suspension was transferred to a Nucleocuvette\texttrademark{} strip, from which any air bubbles were removed. Electroporation took place on a Lonza 4D-Nucleofector\textregistered{} with program FF120 for A375 and CM137 for FM3 and FM93/2 (\cref{tab:electroporation}).
 
-\subsection{CAR generation by Golden Gate assembly}
-NEBbridge\textregistered{} Golden Gate Assembly Kit BsmBI-V2 (NEB, \#E1602) was used to insert the scFv constructs into the vector  xxx according to manufacturer's protocol. The two vectors with the inserted scFvs were transformed into Stellar\texttrademark competent cells (Takara, \#636763) using heat shock according to manufacturer's protocol for transformation. Cells were plated on a 90mm LB agar plate with 50 µg/mL carbenicillin (Gibco\texttrademark, \#10177012) and incubated at 37\textdegree C overnight. Following incubation cells were scraped off the plates and collected using 20 mL LB broth (BD, \#244620) and the plasmids were extracted by Miniprep (quegen, \#27206) according to manufacturer's protocol. The yield was quantified by Nanodrop (Thermo Scientific NanoDrop 1000). Insertion of the scFv's was verified by PCR ()%insert primers here 
-of fragments from the construct followed by Sanger sequencing validation.
-
-\subsection{Virus production in HEK 293T cells}
+\paragraph{Recovery.} Directly after electroporation, each cuvette received \qty{80}{\micro\litre} pre-warmed R10, and the cells recovered for \qty{15}{\minute} at \qty{37}{\celsius}. The cells were then transferred to a (48-well, 6-well) plate containing \qty{400}{\micro\litre} R10, and each cuvette was rinsed with medium to recover all cells. The cells were cultured for at least \qty{48}{\hour} and fed with fresh medium every two to three days.

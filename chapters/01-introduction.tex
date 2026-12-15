@@ -18,14 +18,15 @@ The immunotherapies mentioned have one thing in common... They mainly target sur
 \section{T cells and immune system}
 The immune system is our body's defence against infection. We are constantly exposed to microorganisms, many of these microorganisms cause disease, and still we rarely become sick. The mechanisms that recognize these pathogenic microbes can be categorized in two categories: (1) hard-wired responses that recognize patterns shared by many microbes that are not present in the host and (2) antigen-binding response that is specific for individual, unique foreign structures, antigens. The first mechanism is called the innate immune system and is the first responders in the immune system, whereas the second mechanism is called the adaptive immune system and is a more specific response, but requires activation by the innate immune system, therefore being the second immune response. The adaptive immune system consists of  B and T lymphocytes, where B cells produce antibodies that mainly bind surface and soluble antigens, and T cells recognize and respond to intracellular antigens presented by infected cells or antigen presenting cells (APCs). The progenitors of B and T lymphocytes originate in the bone marrow, here the immature T lymphocytes migrate to the thymus, where they get fully developed into mature naive T lymphocytes, and from here they start circulating the body \cite{chaplin2010overview} \cite[Ch.~1]{murphy2022janeway}. 
 
-T lymphocytes can be further categorised into CD4\textsuperscript{+} T lymphocytes (helper T cells or T\textsubscript{H}) and CD8\textsuperscript{+} T lymphocytes (cytotoxic T lymphocytes or CTL), they are characterised by the expression of co-receptor CD4 or CD8. \Cite{sun2023tcells}
+T lymphocytes can be further categorised into CD4\textsuperscript{+} T lymphocytes (helper T cells or T\textsubscript{H}) and CD8\textsuperscript{+} T lymphocytes (cytotoxic T lymphocytes or CTL), they are characterised by the expression of co-receptor CD4 or CD8 \Cite{sun2023tcells}.
+
 
 \subsection{The T cell receptor}
-T cells recognise antigens through their T cell receptors (TCR's) \cref{fig:tcr}. The TCR consists of a complex of proteins. The TCR consists of an antigen binding part made up of an $\alpha$ and a $\beta$ chain, and the co-receptors, CD3$\gamma$, CD3$\delta$, CD3$\epsilon$, and CD3$\zeta$, which are essential for signal transduction. The $\alpha$ and $\beta$ chains are responsible for the TCR's specificity, both chains has a constant (C) and a variable (V) region. The variable regions are made from different gene segments that combine in different ways to generate a diverse range of receptors. Furthermore there is random addition or subtraction of nucleotides at the junctions of the gene segments, this creates additional diversity called junctional diversity. This happens both for the $\alpha$ and $\beta$ chains adding even more possible combinations on top. This diversification happens for each T cell, meaning that they each have their own unique receptor that can have different specificities. After the T cell's TCR have been assembled within the thymus, they undergo positive and negative selection, this is a crucial safety step, ensuring that the T cells do not recognise self-antigens and that they can bind foreign antigens  \cite[Ch. ~1]{murphy2022janeway} \cite{sun2023tcells}. After diversification and selection of TCRs, it has been estimated that each individual has a population around $10^7-10^8$ different TCRs \cite{zarnitsyna2013estimating}. 
+T cells recognise antigens through their T cell receptors (TCR's) \cref{fig:tcr}. The TCR consists of a complex of proteins, and each premature T cell goes through its own TCR development, creating enormous diversity of TCRs. The TCR consists of an antigen binding part made up of an $\alpha$ and a $\beta$ chain, and the co-receptors, CD3$\gamma$, CD3$\delta$, CD3$\epsilon$, and CD3$\zeta$, which are essential for signal transduction. The $\alpha$ and $\beta$ chains are responsible for the TCR's specificity, both chains has a constant (C) and a variable (V) region. The variable regions are made from different gene segments that combine in different ways to generate a diverse range of receptors. Furthermore there is a random addition or subtraction of nucleotides at the junctions of the gene segments, this creates additional diversity called junctional diversity. The diversification happens for each premature T cell, meaning that they each have their own unique receptor that can have different specificities. After the T cell's TCR have been assembled within the thymus, they undergo positive and negative selection, this is a crucial safety step, ensuring that the T cells do not recognise self-antigens and that they can bind foreign antigens  \cite[Ch. ~1]{murphy2022janeway} \cite{sun2023tcells}. After diversification and selection of TCRs, it has been estimated that each individual has a population around $10^7-10^8$ different TCRs \cite{zarnitsyna2013estimating}. 
 
-\begin{figure}[htbp]
+\begin{figure}[H]   % H = place exactly here (float package)
     \centering
-    \includegraphics[width=0.7\textwidth]{figures/TCR.pdf}
+    \includegraphics[width=0.6\textwidth]{figures/TCR.pdf}
     \caption[The T cell receptor (TCR) complex.]{The T cell receptor (TCR) complex. The TCR $\alpha$ and $\beta$ chains, each with a variable (V) and constant (C) domain, associate with the CD3 signalling subunits, which carry ITAMs, and with the co-receptor CD4 or CD8. Created in biorender.com}
     \label{fig:tcr}
 \end{figure}
@@ -33,16 +34,45 @@ T cells recognise antigens through their T cell receptors (TCR's) \cref{fig:tcr}
 \subsection{Major Histocompatibility Complex (MHC) and its function}
 MHC is a cell surface protein that presents small peptides either from intracellular or extracellular proteins. The peptide-MHC complex (pMHC) can be bound by TCR's, and if this happens activation of the T cell will activate an immune response. There are two classes of MHC molecules, class I and class II (MHC-I, MHC-II). MHC-I is recognised by CD8$^+$ T cells, and MHC-II is recognised by CD4$^+$ T cells, but the two classes share many similarities. MHC-I is present on all nucleated cells and primarily present intracellular antigens, where MHC-II is expressed on antigen-presenting cells (APCs), and presents exogenous antigens that have been internalized by APCs through phagocytosis and other mechanisms \cite{jensen2007antigen}. Since MHC-I presents intracellular antigens, including tumour-associated antigens, the further description of MHC will be limited to MHC class-1. 
 
-MHC-I consists of two chains $\alpha$ and $\beta_2$microglobulin ($\beta_2 m$). The $\alpha$ and $\beta_2 m$ complex is only fully stable when a peptide is bound within its binding groove between the $\alpha_1$ and $\alpha_2$ subunits of the $\alpha$ chain. The MHC-I binding groove can hold peptides between 8-13 amino acids in length and has certain key residues of the bound peptide it interacts with, termed anchor residues, usually located at position 2 and the C-terminus. These anchor residues are important for stabilising the pMHC complex. Altercation of a critical anchor residue in an antigen may prevent the pMHC complex forming \cite{nguyen2021pockets,rock2016present}.
+MHC-I consists of two chains $\alpha$ and $\beta_2$microglobulin ($\beta_2 m$). The $\alpha$ and $\beta_2 $m complex is only fully stable when a peptide is bound within its binding groove between the $\alpha_1$ and $\alpha_2$ subunits of the $\alpha$ chain. The MHC-I binding groove can hold peptides between 8-13 amino acids in length and has certain key residues of the bound peptide it interacts with, termed anchor residues, usually located at position 2 and the C-terminus. These anchor residues are important for stabilising the pMHC complex. Altercation of a critical anchor residue in an antigen may prevent the pMHC complex forming \cite{nguyen2021pockets,rock2016present}.
 
-Loading of MHC happens within the cell, where proteins from the cell are degraded by proteasomes. Most peptides will go onto further degradation and destruction by peptidases but some survive by transporting into the endoplasmatic reticulum (ER) by the transporter associated with antigen processing (TAP). From here the peptide gets further processed and then loaded onto the empty MHC. MHC-I molecules test the binding of many different peptides, wher the release most of them until a proper peptide is bound \cite{rock2016present}. 
+Loading of MHC happens within the cell, where proteins from the cell are degraded by proteasomes. Most peptides will get degraded further by peptidases, but some survive by transporting into the endoplasmatic reticulum (ER) assisted by the transporter associated with antigen processing (TAP). In the ER, the empty MHC complex is assembled and stabilized by ER chaperones one of which is tapasin. Tapasin facilitates peptide delivery to MHC-I in the ER by interacting with TAP. MHC-I molecules test the binding of many different peptides, wher the release most of them until a proper peptide is bound. When the right peptide binds to MHC-I, the chaperones are released and the pMHC complex leave the ER for presentation on the cell surface \cite{rock2016present,neefjes2011towards}.
 
+\begin{figure}[H]
+    \centering
+    % trim = {left bottom right top}: cuts each panel out of its PDF page
+    % \mhcpanel{label}{image}: black frame with a bold letter in the top-left corner
+    \setlength{\fboxsep}{0pt}%
+    \setlength{\fboxrule}{0.6pt}%
+    \newcommand{\mhcpanel}[2]{%
+        \fbox{\sbox0{#2}\usebox0\llap{\makebox[\wd0][l]{\raisebox{\dimexpr\ht0-1.3em\relax}{\hspace{0.4em}\textbf{\large #1}}}}}}%
+    % Panel height: (a) and (b) are each H high; (c) is 2H + one frame line high
+    \newlength{\mhcH}\setlength{\mhcH}{0.34\textwidth}%
+    \mbox{%
+        % ---- Left column: (a) side view above (b) top view ----
+        \vbox{%
+            \hbox{\mhcpanel{a}{\includegraphics[height=\mhcH, trim={80bp 93bp 367bp 129bp}, clip]{figures/MHC_structure.pdf}}}%
+            \nointerlineskip\vskip-\fboxrule
+            \hbox{\mhcpanel{b}{\includegraphics[height=\mhcH, trim={367bp 93bp 80bp 129bp}, clip]{figures/MHC_structure.pdf}}}}%
+        \hspace{-\fboxrule}%
+        % ---- Right column: (c) antigen presentation pathway ----
+        \mhcpanel{c}{\includegraphics[height=\dimexpr2\mhcH+\fboxrule\relax, trim={40bp 13bp 328bp 55bp}, clip]{figures/MHC_peptide_assembly.pdf}}}
+    % invisible sub-captions so \cref{fig:mhc-top} gives "Figure 1.2b"
+    {\phantomsubcaption\label{fig:mhc-side}}%
+    {\phantomsubcaption\label{fig:mhc-top}}%
+    {\phantomsubcaption\label{fig:mhc-pathway}}%
+    \caption[Structure and function of MHC class I.]{Structure and function of MHC class I. (a) Side view of MHC-I. The $\alpha$ chain consists of the $\alpha_1$, $\alpha_2$ and $\alpha_3$ domains and associates with $\beta_2$-microglobulin ($\beta_2$m). The peptide binds in the cleft between $\alpha_1$ and $\alpha_2$. In humans, MHC-I is called HLA-A, -B and -C. (b) Top view of the peptide-binding cleft. The peptide lies between the $\alpha_1$ and $\alpha_2$ helices and is held by its anchor residues at position 2 (P2) and the C-terminus (P$\Omega$). (c) The MHC-I antigen presentation pathway. (1) Cytosolic proteins are taken up and (2) degraded by the proteasome into peptides. (3) TAP transports the peptides into the ER, where they associate with MHC-I. (4) The pMHC complex travels from the ER through the Golgi to the cell surface, where it is presented to the TCR and CD8 co-receptor of a CD8$^+$ T cell. Created in biorender.com}
+    \label{fig:mhc}
+\end{figure}
+
+\subsection{T cell activation through TCR binding}
 
 
 \section{Immune therapy - Engineering T cells towards combatting cancer}
 
 \subsection{Chimeric Antigen Receptor (CAR) T cells}
 CAR T cells are
+\subsection{FAB}
 
 
 
@@ -73,14 +103,14 @@ After the doublestranded cleavage there are two major pathways for DNA repair: N
 %that uses a RNA duplex, tracrRNA:crRNA, where crRNA contains a guide sequence that binds to the target DNA. The tracrRNA helps the RNA duplex binding to Cas9. From here the Cas9 has two endonuclease domains that cuts on each side of the double-stranded DNA (dsDNA). There are three CRISPR-Cas system types (I, II, and III) which all use distinct mechanisms to recognise and cleave at a specific site. Type I and III use a large complex of Cas proteins, which is not ideal for introducing CRISPR-Cas into other cells. The type II system only uses one protein for RNA-guieded DNA recognition and cleavage, which is why this is the most used system for genome engineering \cite{doudna2014crispr}. 
 
   
-\section{pMHC centered scfv's}
 
 
 \section{Aims and purpose}
 \label{sec:aims}
 State the purpose of the project and the specific aims or research questions.
-In this Lab we focus on making miBd'ers that target pMHCs. These miBd'ers will be used for different CAR setups, such as 3'rd gen CARs, LINK-CARs, STARs etc. These miBd'ers are unique in the sense that they can target pMHC as opposed to normal CARs with scfv's which normally targets surface antigens. This widens the target range, as only around 14\% of proteins are expressed on the surface \cite{bauschfluck2018surfaceome, klebanoff2023tcr}
+
+In this Lab we focus on making miBd'ers that target pMHCs for use in immune therapies. These miBd'ers will be used for different CAR setups, such as 3'rd gen CARs, LINK-CARs, STARs etc. These miBd'ers are unique in the sense that they can target pMHC as opposed to normal CARs with scfv's which normally targets surface antigens. This widens the target range, as only around 14\% of proteins are expressed on the surface \cite{bauschfluck2018surfaceome, klebanoff2023tcr}
 
 When testing these CAR setups antigen specificity is hugely important, here having proper negative controls e.g. having a cell line with the antigen knocked out is the best solution. Furthermore the miBd design needs to be benchmarked up against comparable designs/solutions, for this we focused on making a pMHC targeting scfv CAR, to have a good alternative solution to benchmark against.
 
-This projects aim is to create KO's of interest for our single CAR's as well as LINK CAR setups. Furthermore this project aims to create a 3'rd gen CAR with a pMHC targeting scfv to have something for benchmarking our own miBD setup.
+This projects aim is to create KO's of interest for our single CAR's as well as LINK CAR setups. Furthermore this project aims to create a 3'rd gen CAR with a pMHC targeting scfv to have something for benchmarking our own miBd setup.

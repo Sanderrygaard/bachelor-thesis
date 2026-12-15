@@ -3,3 +3,35 @@
 \label{ch:results}
 
 Write the results chapter here.
+\section{ScFv results}
+Outline:
+\begin{enumerate}
+  \item Golden Gate assembly
+  \item Sanger sequencing verification
+  \item Lentivirus production
+  \item Transduction of Jurkat and TPR Jurkat cells
+  \item Staining for transduction efficiency
+  \item Tetramer staining of the condition with the best transduction efficiency
+\end{enumerate}
+
+\subsection{Virus titration - Picking the population with the right transduction efficiency}
+To have a proper system to test our labs miBd CARs against, we made two scFvs from FAB fragments and inserted them into a CAR construct. Firstly the scFv was inserted in the vector \todo{find out what to call the vector/backbone} using Golden Gate assembly and the insertion was verified using Sanger sequencing. Virus was made according to \cref{sec: virus production}. TPR Jurkat- and Jurkat cells were transduced with a titration of virus following a five fold titration from 1:50 to 1:156250 the transduced cells were stained for using an anti-tNGFR antibody. 
+
+\begin{figure}[H]   % H = place exactly here
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/virus_titration_transduction.pdf}
+    \caption[Lentiviral titration of the scFv-CAR constructs in Jurkat and TPR Jurkat cells.]{Lentiviral titration of the scFv-CAR constructs in Jurkat and TPR Jurkat cells. Transduction efficiency, measured as the percentage of tNGFR\textsuperscript{+} cells, for the PRAME (red) and NY-ESO-1 (blue) scFv-CAR constructs across a fivefold virus dilution series from 1:50 to 1:156\,250. Filled circles and solid lines show Jurkat cells; open squares and dashed lines show TPR Jurkat cells. Grey rings mark the conditions kept for further use.}
+    \label{fig:titration}
+\end{figure}
+
+\subsection{tetramer staining of Jurkat CAR cells}
+Looking at figure for the NY-ESO-1 scFv TPR two points were chosen, the high one (41.4 \%) was a bit high where the low (12.7\%) was a bit low, so two was chosen for redundancy. We went on to do tetramer staining on our Jurkat CAR T cells, to see if they bind their target, and to check for specificity.
+\begin{figure}[H]   % H = place exactly here
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/scfv_car_tetramer_staining.pdf}
+    \caption[Tetramer staining of scFv-CAR-transduced Jurkat cells.]{Tetramer staining of scFv-CAR-transduced Jurkat cells. Jurkat cells transduced with the PRAME- (top) or NY-ESO-1-specific (middle) scFv CAR, or left untransduced (bottom), were stained with gp100, PRAME or NY-ESO-1 pMHC tetramers (PE) and anti-tNGFR (BUV395). Live single cells are shown; percentages of live cells per quadrant.}
+    \label{fig:tetramer}
+\end{figure}
+
+
+
