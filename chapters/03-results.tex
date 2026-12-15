@@ -37,27 +37,40 @@ Looking at figure for the NY-ESO-1 scFv TPR two points were chosen, the high one
 In order to test the pMHC centered scFv CARs along with our labs different miBd CAR setups, we wanted to create relevant knock-out cell lines of the melanoma cell lines we are already testing on. These cell lines all express mCherry which enables us to do killing assays with our CARs which a good way of testing if there is any significant activation of the cells upon CAR-pMHC binding.
 \subsection{Design of knockout guides}
 \label{sec:ko-guide-design}
-Two guides were selected per target gene, with the reasoning that there was a higher chance of getting a good guide, if two was chosen rather than one. For each gene one of the guides were designed using either the tool CHOPCHOP or Benchling CRISPR guide tool \cite{labun2019chopchop, benchling2026}. The other guide for each gene was picked from the Broad GPP human knockout library Jacquere ~\cite{addgene_jacquere}.
+Two guides were designed for each target gene, with the hope of high efficiency from at least one of the guides per gene. For each gene one of the guides were designed using either the tool CHOPCHOP or Benchling CRISPR guide tool \cite{labun2019chopchop, benchling2026}. The other guide for each gene was picked from the Broad GPP human knockout library Jacquere ~\cite{addgene_jacquere}.
+
+\paragraph{PMEL (gp100).} Benchling listed 88 candidate guides in the selected region of \textit{PMEL}; GP100\_Benchling combined the highest specificity score of the set (96.1) with a high on-target score (87.1) and was chosen. Jacquere contains three \textit{PMEL} guides; GP100\_Addgene was the one ordered, although Benchling predicts low on-target activity for it (12.6). Both guides cut in exon~5 of 11, 84~bp apart, upstream of YLEPGPVTA (aa 280--288)
+
+\paragraph{PRAME.} PRAME\_Chopchop was selected from CHOPCHOP with rank 1 and efficiency score of 63.23\%. Benchling, which listed 541 candidate guides across \textit{PRAME}, gives this PRAME\_Chopchop guide scores 63.3 (on-target) and 46.7 (specificity). PRAME\_Addgene is one of three Jacquere \textit{PRAME} guides (on-target 61.8, specificity 33.0). Its low specificity reflects 3-mismatch sites in the paralogues \textit{PRAMEF7} and \textit{PRAMEF8}. The two guides cut 1.25~kb apart in exons 5 and 6, both upstream of SLLQHLIGL (aa 425--433).
+
+\paragraph{NY-ESO-1 (\textit{CTAG1A}/\textit{CTAG1B}).} NY-ESO-1 is encoded by two identical genes, so every guide cuts both copies. NY-ESO-1\_Chopchop cuts in exon 2 and was ranked nr 1 with efficiency score 58.85, where it got scores 60.2 (on-target) and 47.2 (specificity) in Benchling. NY-ESO-1\_Addgene is the Jacquere guide annotated to both \textit{CTAG1A} and \textit{CTAG1B}. It also matches \textit{CTAG2} (LAGE-1) perfectly, which also carries SLLMWITQC; this lowers its specificity score (20.6) but removes a second source of the epitope. NY-ESO-1\_Chopchop cuts in the second exon out of three at aa 99, where NY-ESO-1\_Addgene cuts in the last exon at aa 145, 12 residues upstream of SLLMWITQC (aa 157--165).
 
 
 \begin{table}[htbp]
   \centering
-  \caption[Provenance and predicted scores of the knockout guides.]{Provenance and predicted scores of the knockout guides. Exon numbers refer to the canonical Ensembl transcript (GRCh38). Cut position is the amino acid at the Cas9 cut site. On-target (Rule Set 2~\cite{doench2016}) and specificity~\cite{hsu2013} scores range from 0 to 100 and come from Benchling~\cite{benchling2026}.}
+  \caption[Provenance and predicted scores of the knockout guides.]{Provenance and predicted scores of the knockout guides. Guide names give the design source; the Addgene guides come from the Jacquere library~\cite{addgene_jacquere}. Exon numbers refer to the canonical Ensembl transcript (GRCh38). Cut position is the amino acid at the Cas9 cut site, and epitope start is the first amino acid of the HLA-A*02:01 epitope targeted by the scFv-CARs. On-target (Rule Set 2~\cite{doench2016}) and specificity~\cite{hsu2013} scores range from 0 to 100 and come from Benchling~\cite{benchling2026}.}
   \label{tab:ko-guides}
-  \small
-  \begin{tabular}{@{}llllccc@{}}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llllcccc@{}}
     \toprule
-    Gene & Guide & Source & Exon & Cut (aa) & On-target & Specificity \\
+    Gene & Guide & Sequence (5$'$--3$'$) & Exon
+      & \begin{tabular}[b]{@{}c@{}}Cut\\(aa)\end{tabular}
+      & \begin{tabular}[b]{@{}c@{}}Epitope\\start (aa)\end{tabular}
+      & \begin{tabular}[b]{@{}c@{}}On-\\target\end{tabular}
+      & \begin{tabular}[b]{@{}c@{}}Speci-\\ficity\end{tabular} \\
     \midrule
-    \textit{PMEL}     & GP100\_Benchling   & Benchling           & 5/11 & 191     & 87.1 & 96.1    \\
-                      & GP100\_Addgene     & Jacquere            & 5/11 & 163     & 12.6 & 63.2   \\
+    \textit{PMEL}     & GP100\_Benchling   & \texttt{GTGACTGTCTACCATCGCCG} & 5/11 & 191    & \multirow{2}{*}{280} & 87.1 & 96.1 \\
+                      & GP100\_Addgene     & \texttt{CAATACTGGCAAGTTCTAGG} & 5/11 & 163    &                      & 12.6 & 63.2 \\
     \addlinespace
-    \textit{PRAME}    & PRAME\_Chopchop    & CHOPCHOP            & 6/6  & 328     & 63.3 & 46.7  \\
-                      & PRAME\_Addgene     & Jacquere            & 5/6  & 272     & 61.8 & 33.0 \\
+    \textit{PRAME}    & PRAME\_Chopchop    & \texttt{GCCGGCAGTTAGTTATTGAG} & 6/6  & 328    & \multirow{2}{*}{425} & 63.3 & 46.7 \\
+                      & PRAME\_Addgene     & \texttt{GGGAAATGTAGGAAGATGCA} & 5/6  & 272    &                      & 61.8 & 33.0 \\
     \addlinespace
-    \textit{CTAG1A/B} & NY-ESO-1\_Chopchop & CHOPCHOP            & 2/3  & 98--99  & 60.2 & 47.2  \\
-                      & NY-ESO-1\_Addgene  & Jacquere            & 3/3  & 145     & 49.9 & 20.6 \\
+    \textit{CTAG1A/B} & NY-ESO-1\_Chopchop & \texttt{CATGCCTTTCGCGACACCCA} & 2/3  & 99 & \multirow{2}{*}{157} & 60.2 & 47.2 \\
+                      & NY-ESO-1\_Addgene  & \texttt{AGCTGATGGAGAGCTGCAGT} & 3/3  & 145    &                      & 49.9 & 20.6 \\
     \bottomrule
   \end{tabular}
 \end{table}
-\todo{Confirm the Benchling genome build (\cref{tab:ko-guides}).}
+
+\subsection{First KO round}
+\label{sec:first-ko-round}
