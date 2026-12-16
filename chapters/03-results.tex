@@ -2,20 +2,10 @@
 \chapter{Results}
 \label{ch:results}
 
-Write the results chapter here.
 \section{ScFv results}
-Outline:
-\begin{enumerate}
-  \item Golden Gate assembly
-  \item Sanger sequencing verification
-  \item Lentivirus production
-  \item Transduction of Jurkat and TPR Jurkat cells
-  \item Staining for transduction efficiency
-  \item Tetramer staining of the condition with the best transduction efficiency
-\end{enumerate}
-
+To have a proper system to test our labs miBd CARs against, we made two scFvs from FAB fragments and inserted them into a CAR construct.
 \subsection{Virus titration - Picking the population with the right transduction efficiency}
-To have a proper system to test our labs miBd CARs against, we made two scFvs from FAB fragments and inserted them into a CAR construct. Firstly the scFv was inserted into the lentiviral transfer vector MB03 (\cref{fig:car-construct}) using Golden Gate assembly and the insertion was verified using Sanger sequencing. Virus was made according to \cref{sec: virus production}. TPR Jurkat- and Jurkat cells were transduced with a titration of virus following a five fold titration from 1:50 to 1:156250 the transduced cells were stained for using an anti-tNGFR antibody. 
+Firstly the scFv was inserted into the lentiviral transfer vector MB03 (\cref{fig:car-construct}) using Golden Gate assembly and the insertion was verified using Sanger sequencing. Virus was made according to \cref{sec: virus production}. TPR Jurkat- and Jurkat cells were transduced with a titration of virus following a five fold titration from 1:50 to 1:156250 the transduced cells were stained for using an anti-tNGFR antibody. 
 
 \begin{figure}[H]   % H = place exactly here
     \centering
@@ -25,7 +15,7 @@ To have a proper system to test our labs miBd CARs against, we made two scFvs fr
 \end{figure}
 
 \subsection{tetramer staining of Jurkat CAR cells}
-Looking at figure for the NY-ESO-1 scFv TPR two points were chosen, the high one (41.4 \%) was a bit high where the low (12.7\%) was a bit low, so two was chosen for redundancy. The virus concentration required to land in the right range of transduction efficiency was 1:50 for NY-ESO-1 scFV TPR and Jurkat and 1:250 for PRAME scfv Jurkat, TPR and NY-ESO-1 scFv TPR. We went on to do tetramer staining on our Jurkat CAR T cells, to see if they bind their target, and to check for cross reactivity against the two other targets. After staining we ran flow cytometry on the stained cells \cref{fig:tetramer}.
+Looking at figure~\cref{fig:titration} The virus concentration required to land in the right range of transduction efficiency was 1:50 for NY-ESO-1 scFV TPR and Jurkat and 1:250 for PRAME scfv TPR and Jurkat. We kept these four populations and did tetramer staining followed by flow cytometry on our Jurkat CAR T cells, to see if they bind their target, and to check for cross reactivity against the two other targets.\cref{fig:tetramer}.
 \begin{figure}[H]   % H = place exactly here
     \centering
     \includegraphics[width=0.85\textwidth]{figures/scfv_car_tetramer_staining.pdf}
@@ -34,12 +24,14 @@ Looking at figure for the NY-ESO-1 scFv TPR two points were chosen, the high one
 \end{figure}
 
 \section{Knockout of antigen targets}
-In order to test the pMHC centered scFv CARs along with our labs different miBd CAR setups, we wanted to create relevant knock-out cell lines of the melanoma cell lines we are already testing on. These cell lines all express mCherry which enables us to do killing assays with our CARs which a good way of testing if there is any significant activation of the cells upon CAR-pMHC binding.
+In order to test the pMHC centered scFv CARs along with our labs different miBd CAR setups, we wanted to create relevant knock-out cell lines of the melanoma cell lines we are already testing on. These cell lines all express mCherry which enables us to do killing assays with our CARs which is a good way of testing if there is any significant activation of the cells upon CAR-pMHC binding.
 \subsection{Design of knockout guides}
 \label{sec:ko-guide-design}
-Two guides were designed for each target gene, with the hope of high efficiency from at least one of the guides per gene. For each gene one of the guides were designed using either the tool CHOPCHOP or Benchling CRISPR guide tool \cite{labun2019chopchop, benchling2026}. The other guide for each gene was picked from the Broad GPP human knockout library Jacquere ~\cite{addgene_jacquere}.
+Two guides were designed for each target gene, with the hope of high efficiency from at least one of the guides per gene. For each gene one of the guides were designed using either the tool CHOPCHOP or Benchling CRISPR guide tool \cite{labun2019chopchop, benchling2026}. The other guide for each gene was picked from the Broad GPP human knockout library Jacquere~\cite{addgene_jacquere}.
 
-\paragraph{PMEL (gp100).} Benchling listed 88 candidate guides in the selected region of \textit{PMEL}; GP100\_Benchling combined the highest specificity score of the set (96.1) with a high on-target score (87.1) and was chosen. Jacquere contains three \textit{PMEL} guides; GP100\_Addgene was the one ordered, although Benchling predicts low on-target activity for it (12.6). The Benchling design for \textit{PMEL} scored on-target activity with the older Rule Set~1 model~\cite{doench2014}, whereas the PRAME and NY-ESO-1 designs used Rule Set~2~\cite{doench2016}: CRISPOR~\cite{concordet2018crispor} reproduces the Benchling values of the two GP100 guides with Rule Set~1 (87 and 12) and gives 69 and 70 with Rule Set~2. With Rule Set~2, as used for all guides in \cref{tab:ko-guides}, GP100\_Addgene and GP100\_Benchling therefore have nearly the same predicted on-target activity.\todo{Check this wording.} Both guides cut in exon~5 of 11, 84~bp apart, upstream of YLEPGPVTA (aa 280--288)
+\paragraph{GP100 (\textit{PMEL}).} Benchling listed 88 candidate guides in the selected region of \textit{GP100}; GP100\_Benchling combined the highest specificity score of the set (96.1) with a high on-target score (87.1) and was chosen. Jacquere contains three \textit{GP100} guides which. GP100\_Addgene was the one ordered and it got specificity score (69) and on-target score (70) scored with Rule set~2\cite{doench2016}.
+% GP100\_Addgene was the one ordered, although Benchling predicts low on-target activity for it (12.6). The Benchling design for \textit{GP100} scored on-target activity with the older Rule Set~1 model~\cite{doench2014}, whereas the PRAME and NY-ESO-1 designs used Rule Set~2~\cite{doench2016}: CRISPOR~\cite{concordet2018crispor} reproduces the Benchling values of the two GP100 guides with Rule Set~1 (87 and 12) and gives 69 and 70 with Rule Set~2. 
+GP100\_Addgene and GP100\_Benchling therefore have nearly the same predicted on-target activity, and should in theory create about the same indel frequency. Both guides cut in exon~5 of 11, 84~bp apart, upstream of YLEPGPVTA (aa 280--288).
 
 \paragraph{PRAME.} PRAME\_Chopchop was selected from CHOPCHOP with rank 1 and efficiency score of 63.23\%. Benchling, which listed 541 candidate guides across \textit{PRAME}, gives this PRAME\_Chopchop guide scores 63.3 (on-target) and 46.7 (specificity). PRAME\_Addgene is one of three Jacquere \textit{PRAME} guides (on-target 61.8, specificity 33.0). Its low specificity reflects 3-mismatch sites in the paralogues \textit{PRAMEF7} and \textit{PRAMEF8}. The two guides cut 1.25~kb apart in exons 5 and 6, both upstream of SLLQHLIGL (aa 425--433).
 
@@ -48,7 +40,7 @@ Two guides were designed for each target gene, with the hope of high efficiency 
 
 \begin{table}[htbp]
   \centering
-  \caption[Provenance and predicted scores of the knockout guides.]{Provenance and predicted scores of the knockout guides. Guide names give the design source; the Addgene guides come from the Jacquere library~\cite{addgene_jacquere}. Exon numbers refer to the canonical Ensembl transcript (GRCh38). Cut position is the amino acid at the Cas9 cut site, and epitope start is the first amino acid of the HLA-A*02:01 epitope targeted by the scFv-CARs. On-target scores (Rule Set 2~\cite{doench2016}) come from CRISPOR~\cite{concordet2018crispor} (version 5.2, GRCh38), which scored all six guides in their genomic context; specificity scores~\cite{hsu2013} come from Benchling~\cite{benchling2026}. Both range from 0 to 100.}
+  \caption[Origin and predicted scores of the knockout guides.]{Provenance and predicted scores of the knockout guides. Guide names give the design source; the Addgene guides come from the Jacquere library~\cite{addgene_jacquere}. Exon numbers refer to the canonical Ensembl transcript (GRCh38). Cut position is the amino acid at the Cas9 cut site, and epitope start is the first amino acid of the HLA-A*02:01 epitope targeted by the scFv-CARs. On-target scores (Rule Set 2~\cite{doench2016}) come from CRISPOR~\cite{concordet2018crispor} (version 5.2, GRCh38), which scored all six guides in their genomic context; specificity scores~\cite{hsu2013} come from Benchling~\cite{benchling2026}. Both range from 0 to 100.}
   \label{tab:ko-guides}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -74,7 +66,7 @@ Two guides were designed for each target gene, with the hope of high efficiency 
 
 \subsection{Knockout rounds and readout}
 \label{sec:ko-rounds}
-Three runs of knockouts were run on the target genes throughout this project (\cref{tab:ko-rounds}). Between every run minor adjustments were made, with the hope of getting a higher KO efficiency. Between round 1 and 2, an antibody titration and a \textit{B2M} knockout tested the both the staining method and the electroporation programs. The protocol at the same time changed from \num{1.0e6} cells in T25 flasks to \num{2.0e5} cells in 6-well plates. After every round, the target sites were amplified from genomic DNA and Sanger sequenced, and TIDE decomposition against the corresponding WT amplicons gave the indel frequency (KO efficiency) for each guide site (\cref{sec:tide-analysis})
+Three runs of knockouts were run on the target genes throughout this project (\cref{tab:ko-rounds}). Between every run minor adjustments were made, with the hope of getting a higher KO efficiency. Between round 1 and 2, an antibody titration and a $\beta_2$m knockout tested both the staining method and the electroporation programs. The protocol at the same time changed from \num{1.0e6} cells in T25 flasks to \num{2.0e5} cells in 6-well plates. After every round, the target sites were amplified from genomic DNA and Sanger sequenced, and TIDE decomposition against the corresponding WT amplicons gave the indel frequency (KO efficiency) for each guide site (\cref{sec:tide-analysis})
 
 
 \begin{table}[htbp]
@@ -91,22 +83,20 @@ Three runs of knockouts were run on the target genes throughout this project (\c
     1 & 13 Oct & \num{1.0e6}, T25   & FM3: GP100, PRAME; FM93/2: GP100 & FF120 & both & 30 Oct, 13 Nov \\
     1 & 30 Oct & \num{1.0e6}, T25   & A375: GP100, PRAME, NY-ESO-1; FM3: NY-ESO-1; FM93/2: PRAME, NY-ESO-1 & FF120 & both & 13 Nov (PRAME) \\
     2 & 20 Nov & \num{2.0e5}, 6-well & FM3, FM93/2, A375: GP100, PRAME; FM3, FM93/2: NY-ESO-1 & CM137; A375: FF120 & both & 25 Nov, 8 Dec \\
-    3 & 27 Nov & \num{2.0e5}, 6-well & FM93/2: GP100, NY-ESO-1; A375: PRAME & CM137; A375: FF120 & Addgene & 7 Dec, 8 Dec \\
+    3 & 27 Nov & \num{2.0e5}, 6-well & FM93/2: GP100, NY-ESO-1; A375: PRAME & CM137; A375: FF120 & Addgene & 7 Dec \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 All 23 KO traces were analysed with identical settings, and the re-analysis matched the values from the TIDE web tool to within \num{0.8} percentage points on average (largest difference \num{1.4} percentage points). The web tool reported \qtyrange{0.4}{1.1}{\percent} indels in pools without detectable editing, where the re-analysis gave at most \qty{0.3}{\percent}. 
 
-Six of the 23 traces failed quality control and are not reported as editing (\cref{fig:ko-qc,tab:tide-all}). Cas9 indels stay within a few base pairs of the break, a good trace means that the KO and WT signals are the same until just before cut site and only diverge after (\cref{fig:ko-qc}, left and centre). The failed traces had a median off-base signal of \qtyrange{1.4}{18.9}{\percent} in the 10--50~bp before the cut, against \qtyrange{0.19}{0.40}{\percent} in the passing traces. Furthermore these failed traces produced \qtyrange{2.9}{24.0}{\percent} apparent indels when the analysis ran on a 90bp upstream mock cut, where no pair of WT traces exceeded \qty{1.9}{\percent}. The initial editing efficiency output of \qtyrange{1.5}{16.9}{\percent} reprecent trace noise rather than editing.
-\todo{look at the note here to see if it is relevant}
-%Three of the failed traces (EF75306175, EF75306178 and EF75306179) shared one sequencing container and capillary instrument; the three other traces of that sequencing run, sequenced in a second container on another instrument, passed the noise check.
+Six of the 23 traces failed quality control and are not reported as editing (\cref{fig:ko-qc,tab:tide-all}). Cas9 indels stay within a few base pairs of the break, a good trace means that the KO and WT signals are the same until just before cut site and only diverge after (\cref{fig:ko-qc}, left and centre). The failed traces had a median off-base signal of \qtyrange{1.4}{18.9}{\percent} in the 10--50~bp before the cut, against \qtyrange{0.19}{0.40}{\percent} in the passing traces. Furthermore these failed traces produced \qtyrange{2.9}{24.0}{\percent} apparent (fake) indels when the analysis ran on a 90bp upstream mock cut, where no pair of WT traces exceeded \qty{1.9}{\percent}. For these reasons the reported indel efficiency of these six traces ranging from \qtyrange{1.5}{16.9}{\percent} represent trace noise rather than actual editing.
 
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/ko_tide_efficiency.pdf}
-    \caption[Indel frequency at each guide site across the three knockout rounds.]{Indel frequency at each guide site across the three knockout rounds, measured by TIDE decomposition of Sanger traces against unedited cells. (a)~The \textit{PMEL} amplicon carries both GP100 cut sites, 84~bp apart, which were read separately; NY-ESO-1 traces could not be analysed (n.a.). (b)~The two PRAME guides sit in separate amplicons. Bars are coloured by cell line. QC~fail marks traces that failed quality control (\cref{fig:ko-qc}); their values are listed in \cref{tab:tide-all}. Run~1 is split by sequencing date. \textsuperscript{\textdagger}According to the protocol, round~3 used the Addgene guide alone. One trace and one PCR per bar.}
+    \caption[Indel frequency at each guide site across the three knockout rounds.]{Indel frequency at each guide site across the three knockout rounds, measured by TIDE decomposition of Sanger traces against unedited cells. (a)~The GP100 (\textit{PMEL}) amplicon carries both GP100 cut sites, 84~bp apart, which were read separately; NY-ESO-1 traces could not be analysed (n.a.). (b)~The two PRAME guides sit in separate amplicons. Bars are coloured by cell line. QC~fail marks traces that failed quality control (\cref{fig:ko-qc}); their values are listed in \cref{tab:tide-all}. Run~1 is split by sequencing date. \textsuperscript{\textdagger}According to the protocol, round~3 used the Addgene guide alone, but the indels cannot be explained by the Addgene guide, but rather the Benchling guide as the indels sit at this cut site. One trace and one PCR per bar.}
     \label{fig:ko-tide}
 \end{figure}
 
@@ -119,18 +109,20 @@ Six of the 23 traces failed quality control and are not reported as editing (\cr
 
 \subsection{First KO round}
 \label{sec:first-ko-round}
-Round 1 used \num{1.0e6} cells per electroporation, program FF120 for all cell lines, a 1:1 mix of both guides per gene and recovery in T25 flasks. All three target genes (GP100, NY-ESO-1, PRAME) were targetted with RNPs in all three cell lines (A375, FM3, FM93/2). GP100 showed no significant change across the different cell lines, NY-ESO-1 staining showed no significant staining, and PRAME staining looked like their might be knockouts in both FM93/2 and A375. Genomic extraction was done on all samples except for NY-ESO-1 and around 400 bp up- and downstream from the cut site was amplified with PCR and sent for Sanger sequencing. The following TIDE analysis showed a maximal indel frequency of 1.1 \% \cref{fig:ko-tide}.
+Round 1 used \num{1.0e6} cells per electroporation, program FF120 for all cell lines, a 1:1 mix of both guides per gene and recovery in T25 flasks. All three target genes (GP100, NY-ESO-1, PRAME) were targetted with RNPs in all three cell lines (A375, FM3, FM93/2). GP100 showed no significant change across the different cell lines, NY-ESO-1 staining showed no significant staining, and PRAME staining looked like there might be knockouts in both FM93/2 and A375 \cref{fig:stain-4nov}. Genomic extraction was done on all samples except for NY-ESO-1 and around 400 bp up- and downstream from the cut site was amplified with PCR and sent for Sanger sequencing. The TIDE analysis showed a maximal indel frequency of 1.1 \% \cref{fig:ko-tide}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/intracellular_stain_4nov.pdf}
-    \caption[Intracellular antigen stains of the round~1 knockout pools.]{Intracellular antigen stains of the round~1 knockout pools (4 November). Antibody signal against mCherry on single cells of unedited (WT) and KO cells of each line, after the FlowAI, cell and single-cell gates; grey contours show unstained cells of the same line. Rows: anti-gp100 and anti-PRAME (Alexa Fluor 647, 1:500) and anti-NY-ESO-1 (FITC, 1:200). Lines show the quadrant gates set in FlowJo, whose thresholds differ between the cell lines; numbers give the percentage of single cells in each quadrant. Each contour line encloses a further \qty{5}{\percent} of the events; events outside the outermost line are drawn as dots. One well per condition; \cref{tab:stain-summary} lists the 1:5000 wells and the median signals.}
+    \caption[Intracellular antigen stains of the round~1 knockout pools.]{Intracellular antigen stains of the round~1 knockout pools. Antibody signal against mCherry on single cells of unedited (WT) and KO cells of each line, after the FlowAI, cell and single-cell gates; Rows: anti-gp100 and anti-PRAME (Alexa Fluor 647, 1:500) and anti-NY-ESO-1 (FITC, 1:200). Lines show the quadrant gates set in FlowJo, whose thresholds differ between the cell lines; numbers give the percentage of single cells in each quadrant. Each contour line encloses a further \qty{5}{\percent} of the events; events outside the outermost line are drawn as dots. One well per condition; \cref{app:stain} lists the 1:5000 wells and the median signals.}
     \label{fig:stain-4nov}
 \end{figure}
 
 \subsection{Antibody titration}
 \label{sec:ab-titration}
-The anti-gp100 and anti-PRAME antibodies were titrated from 1:100 to 1:12\,800 on unedited FM3 and A375 cells as well as on the FM3 PRAME KO pool, with mCherry\textsuperscript{$-$} HEK 293T cells added to each well as an internal negative population (\cref{sec:intracellular,fig:ab-titration}).
+Due to the difference between actual knock-outs and our stains in \cref{fig:stain-4nov} we decided to make a antibody titration in order to see if we could trust the staining, as well as finding the most optimal dilution.
+
+The anti-gp100 and anti-PRAME antibodies were titrated from 1:100 to 1:12\,800 on unedited FM3, A375, and FM3 PRAME KO pool, with mCherry\textsuperscript{$-$} HEK 293T cells added to each well as an internal negative population (\cref{sec:intracellular,fig:ab-titration}).
 
 For each well, the staining index~\cite{maecker2004selecting} measured how far the antibody separated the mCherry\textsuperscript{+} melanoma cells from the HEK 293T cells stained with the same antibody at the same dilution (\cref{sec:stain-analysis}); a value of 0 means no separation. The anti-gp100 antibody separated FM3 from the HEK 293T cells at every dilution. Its staining index stayed between 7.7 and 8.4 from 1:100 to 1:800, peaked at 1:400 (8.4) and fell to 2.7 at 1:12800, so 1:400 was the optimal dilution. A375, the gp100\textsuperscript{$-$} line, stained like the HEK 293T cells at every dilution (staining index $-0.1$ to 0.2), which shows that the separation of FM3 reflects gp100 and not unspecific binding.
 
@@ -143,14 +135,38 @@ The anti-PRAME antibody didn't manage to seperate the samples from the HEK 293T 
     \label{fig:ab-titration}
 \end{figure}
 
-\subsection{Electroporation program test with a \textit{B2M} knockout}
+\subsection{Electroporation program test with a \texorpdfstring{$\beta_2$m}{β2m} knockout}
 \label{sec:b2m-results}
-The \textit{B2M} knockout removed surface HLA class~I from up to \qty{42.8}{\percent} of the cells (\cref{fig:b2m}), which shows that the RNP and electroporation protocol can disrupt a gene in a large fraction of FM3 and FM93/2 cells. In FM93/2, CM137 gave \qty{23.5}{\percent} MHC-I\textsuperscript{$-$} cells, more than twice the fraction after FF120 (\qty{10.6}{\percent}) or EH-100 (\qty{10.2}{\percent}). In FM3, CM137 (\qty{39.2}{\percent}) and EH-100 (\qty{42.8}{\percent}) performed alike and both outperformed FF120 (\qty{18.6}{\percent}), and the CM137 sample contained more cells. All conditions kept \qtyrange{97.5}{99.2}{\percent} viable cells. CM137 was therefore used for FM3 and FM93/2 from round 2 onwards. A375 was not part of this test for two reasons: (1) we already had a sorted A375 B$_2$m KO cell line, and (2) the FF120 program is LONZA's A375 specific electroporation program therefore the FF120 program was kept for A375 for the remainder of the KO rounds.
+In order to test our KO protocol, we decided to run a round of KOs with a known strong guide for the $\beta_2$m gene. The $\beta_2$m knockout removed surface HLA class~I from up to \qty{42.8}{\percent} of the cells (\cref{fig:b2m}), which shows that the RNP and electroporation protocol can disrupt a gene in a large fraction of FM3 and FM93/2 cells. In FM93/2, CM137 gave \qty{23.5}{\percent} MHC-I\textsuperscript{$-$} cells, more than twice the fraction after FF120 (\qty{10.6}{\percent}) or EH-100 (\qty{10.2}{\percent}). In FM3, CM137 (\qty{39.2}{\percent}) and EH-100 (\qty{42.8}{\percent}) performed alike and both outperformed FF120 (\qty{18.6}{\percent}), and the CM137 sample contained more cells. All conditions kept \qtyrange{97.5}{99.2}{\percent} viable cells. CM137 was therefore used for FM3 and FM93/2 from round 2 onwards. A375 was not part of this test for two reasons: (1) we already had a sorted A375 $\beta_2$m KO cell line, and (2) the FF120 program is LONZA's A375 specific electroporation program therefore the FF120 program was kept for A375 for the remainder of the KO rounds.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/b2m_ko_electroporation_flow.pdf}
-    \caption[Electroporation program test with a \textit{B2M} knockout in FM3 and FM93/2.]{Electroporation program test with a \textit{B2M} knockout in FM3 and FM93/2. (a)~Viability dye against HLA-A,B,C (MHC-I) on single cells, with the live gate. (b)~MHC-I against side scatter on live cells, with the MHC-I\textsuperscript{$-$} gate. Columns show programs FF120, CM137 and EH-100, unstained cells and stained unedited (WT) cells. Percentages are FlowJo gate statistics; one well per condition.}
+    \caption[Electroporation program test with a $\beta_2$m knockout in FM3 and FM93/2.]{Electroporation program test with a $\beta_2$m knockout in FM3 and FM93/2. (a)~Viability dye against HLA-A,B,C (MHC-I) on single cells, with the live gate. (b)~MHC-I against side scatter on live cells, with the MHC-I\textsuperscript{$-$} gate. Columns show programs FF120, CM137 and EH-100, unstained cells and stained unedited (WT) cells. Percentages are FlowJo gate statistics; one well per condition.}
     \label{fig:b2m}
 \end{figure}
 
+\subsection{Second KO round}
+\label{sec:second-ko-round}
+Round 2 used \num{2.0e5} cells per electroporation in 6-well plates, CM137 for FM3 and FM93/2 and FF120 for A375, again with both guides per gene. This round produced the first measurable editing (\cref{fig:ko-tide}). It changed the cell number, the culture vessel and the program at once, so the improvement over round 1 cannot be assigned to a single change.
+
+All GP100 editing sat at the GP100\_Benchling site: \qty{9.8}{\percent} indels in FM3 and \qty{3.4}{\percent} in FM93/2, dominated in FM3 by \num{-1} and \num{-2} deletions (\qty{4.7}{\percent} and \qty{2.3}{\percent}). The GP100\_Addgene site, 84~bp upstream in the same amplicon, carried at most \qty{0.1}{\percent} indels in all three cell lines, and the signal of the edited FM3 trace rose at the Benchling cut and not at the Addgene cut (\cref{fig:ko-qc}). At PRAME, the PRAME\_Addgene guide gave \qty{5.5}{\percent} indels in FM3 and \qty{1.9}{\percent} in FM93/2, mostly single-base insertions (\qty{3.6}{\percent} in FM3), whereas PRAME\_Chopchop gave at most \qty{0.1}{\percent} in every cell line. Single-base insertions and short deletions are the typical repair outcomes of Cas9 breaks~\cite{allen2019predicting}, as expected for genuine editing. FM3 edited more efficiently than FM93/2 at both active sites, in line with the larger \textit{B2M} loss in FM3. A375 showed no editing with any guide (at most \qty{0.3}{\percent}).
+
+None of the NY-ESO-1 traces could be analysed. Every read, WT included, became a mixed signal about 100~bp into the read, and the KO reads did not align to their WT controls. Re-sequencing of the FM3 and FM93/2 pools gave the same result. A NY-ESO-1 stain of the round~2 FM3 and FM93/2 pools gave no evidence of NY-ESO-1 loss either (\cref{fig:nyeso-stain,tab:stain-summary}). The PE-conjugated antibody (1:20) raised the median signal 2.0- to 2.4-fold over the matched unstained cells in every sample: 2.1-fold in FM3, which is expected to be NY-ESO-1\textsuperscript{$-$}, and 2.0-fold in FM93/2, which is expected to express NY-ESO-1 strongly. With the gate set on the stained FM3 WT cells, so that \qty{1.0}{\percent} of them lay above it, only \qty{0.7}{\percent} of FM93/2 WT cells were NY-ESO-1\textsuperscript{+}. The stain therefore did not distinguish NY-ESO-1-positive from NY-ESO-1-negative cells, and the KO pools did not lose signal (FM3 2.1-fold and \qty{4.1}{\percent}, FM93/2 2.4-fold and \qty{11.3}{\percent}).\todo{Check this wording, and confirm that these were the round~2 pools.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/nyeso_stain_26nov.pdf}
+    \caption[Intracellular NY-ESO-1 stain of the round~2 FM3 and FM93/2 pools.]{Intracellular NY-ESO-1 stain of the round~2 FM3 and FM93/2 pools. NY-ESO-1 (PE, 1:20) against side scatter on single cells of unedited (WT) cells and KO pools. The dashed line is the 99th percentile of the stained FM3 WT cells, the line expected to lack NY-ESO-1; numbers give the percentage of single cells on either side. Each contour line encloses a further \qty{5}{\percent} of the events; events outside the outermost line are drawn as dots. One sample per condition.}
+    \label{fig:nyeso-stain}
+\end{figure}
+
+\subsection{Third KO round}
+\label{sec:third-ko-round}
+Round 3 tested whether a single guide per gene edits better than the two-guide mix. Each RNP carried only the Addgene guide. FM93/2 received GP100 and NY-ESO-1 RNPs, and A375 a PRAME RNP.
+
+In FM93/2, the GP100\_Addgene site carried less than \qty{0.1}{\percent} indels, which confirms across two rounds and three cell lines that this guide does not cut. The same trace carried \qty{2.6}{\percent} indels at the GP100\_Benchling site, mainly \num{-1} and \num{-3} deletions, although the protocol records no Benchling guide in the round 3 RNP. There is a slight chance that the Benchling crRNA was used instead of the Addgene crRNA. The A375 PRAME trace failed QC (median pre-cut noise \qty{1.8}{\percent} and a base-calling shift about 190~bp into the read), so its apparent \qty{6.7}{\percent} is not reported as editing. The NY-ESO-1 trace could not be analysed, as in round 2. Round 3 therefore gave no usable comparison of single- and dual-guide editing; its one firm result is that GP100\_Addgene is inactive.
+
+\subsection{Summary of the knockout rounds}
+\label{sec:ko-summary}
+Across the three rounds, editing reached at most \qty{9.8}{\percent} (FM3, GP100\_Benchling, round 2), far below the near-complete loss that a negative-control cell line requires. Two of the four guides that could be measured showed no activity in any cell line: GP100\_Addgene and PRAME\_Chopchop. Their predicted on-target scores (70 and 63; \cref{tab:ko-guides}) were as high as those of the two active guides, GP100\_Benchling (69) and PRAME\_Addgene (59), so the predicted scores did not distinguish active from inactive guides in this study. NY-ESO-1 editing could not be measured with the Sanger-based readout.
