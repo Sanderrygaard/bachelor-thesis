@@ -42,6 +42,7 @@
 \printbibliography[heading=bibintoc]
 
 \appendix
+\makeatletter\@mainmattertrue\makeatother % \backmatter turns off chapter numbers; turn them back on for the appendices (A, B, ...)
 \include{appendices/A-supplementary}
 
 \end{document}
