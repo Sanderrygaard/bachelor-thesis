@@ -3,19 +3,33 @@
 \label{ch:results}
 
 \section{ScFv results}
-To have a proper system to test our labs miBd CARs against, we made two scFvs from FAB fragments and inserted them into a CAR construct.
+Our lab focuses on immune therapies with miBds (such as CARs with miBds instead of scFvs \cite{johansen2025denovo}). In order to do proper testing on our labs miBd CARs, we wanted to create a parallel system to these miBd CARs, enabling us to benchmark our designs against similar designs. We designed two scFvs from FAB fragments and inserted them into a CAR construct \cref{fig:scfv-car}.
+
 \subsection{Virus titration - Picking the population with the right transduction efficiency}
-Firstly the scFv was inserted into the lentiviral transfer vector MB03 (\cref{fig:car-construct}) using Golden Gate assembly and the insertion was verified using Sanger sequencing. Virus was made according to \cref{sec: virus production}. TPR Jurkat- and Jurkat cells were transduced with a titration of virus following a five fold titration from 1:50 to 1:156250 the transduced cells were stained for using an anti-tNGFR antibody. 
+TPR Jurkat- and Jurkat cells were transduced with a titration of virus following a five fold titration from 1:50 to 1:156250 the transduced cells were stained for using an anti-tNGFR antibody. The transduction efficiencies was in the range \qtyrange{0}{50}{\percent}, of which the chosen populations were: NY-ESO-1 scFv Jurkat and TPR Jurkat at 1:50 dilution with transduction rates 28.9\%, 41.4\% respectively. The PRAME scFvs populations with the right transduction rate was at 1:250 dilution with TPR transduction rate at 21.9\% and the Jurkat at 14.4\% \cref{fig:titration-plot}.
 
 \begin{figure}[H]   % H = place exactly here
     \centering
-    \includegraphics[width=0.75\textwidth]{figures/virus_titration_transduction.pdf}
-    \caption[Lentiviral titration of the scFv-CAR constructs in Jurkat and TPR Jurkat cells.]{Lentiviral titration of the scFv-CAR constructs in Jurkat and TPR Jurkat cells. Transduction efficiency, measured as the percentage of tNGFR\textsuperscript{+} cells, for the PRAME (red) and NY-ESO-1 (blue) scFv-CAR constructs across a fivefold virus dilution series from 1:50 to 1:156\,250. Filled circles and solid lines show Jurkat cells; open squares and dashed lines show TPR Jurkat cells. Grey rings mark the conditions kept for further use.}
+    % Both panels get roughly the same height: widths follow the aspect ratios (cropped construct 0.70, titration 1.41)
+    \begin{subfigure}[b]{0.30\textwidth}
+        \centering
+        % trim = {left bottom right top}: crops the empty space around the drawing
+        \includegraphics[width=\linewidth, trim={345pt 155pt 175pt 62pt}, clip]{figures/scfv_construct_CAR.pdf}
+        \caption{}
+        \label{fig:scfv-car}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.62\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/virus_titration_transduction.pdf}
+        \caption{}
+        \label{fig:titration-plot}
+    \end{subfigure}
+    \caption[scFv-CAR design and lentiviral titration in Jurkat and TPR Jurkat cells.]{scFv-CAR design and lentiviral titration in Jurkat and TPR Jurkat cells. (a)~Schematic of the scFv-CAR: a PRAME- or NY-ESO-1-specific scFv anchored in the membrane by the CD8 transmembrane domain (CD8 TM), followed by the intracellular 4-1BB costimulatory domain and the CD3$\zeta$ signalling domain. (b)~Transduction efficiency, measured as the percentage of tNGFR\textsuperscript{+} cells, for the PRAME (red) and NY-ESO-1 (blue) scFv-CAR constructs across a fivefold virus dilution series from 1:50 to 1:156\,250. Filled circles and solid lines show Jurkat cells; open squares and dashed lines show TPR Jurkat cells. Grey rings mark the conditions kept for further use. (a) Created in BioRender}
     \label{fig:titration}
 \end{figure}
 
-\subsection{tetramer staining of Jurkat CAR cells}
-Looking at figure~\cref{fig:titration} The virus concentration required to land in the right range of transduction efficiency was 1:50 for NY-ESO-1 scFV TPR and Jurkat and 1:250 for PRAME scfv TPR and Jurkat. We kept these four populations and did tetramer staining followed by flow cytometry on our Jurkat CAR T cells, to see if they bind their target, and to check for cross reactivity against the two other targets.\cref{fig:tetramer}.
+\subsection{Tetramer staining of Jurkat CAR cells}
+Looking at figure~\cref{fig:titration-plot} The virus concentration required to land in the right range of transduction efficiency was 1:50 for NY-ESO-1 scFV TPR and Jurkat and 1:250 for PRAME scfv TPR and Jurkat. We kept these four populations and did tetramer staining followed by flow cytometry on our Jurkat CAR T cells, to see if they bind their target, and to check for cross reactivity against the two other targets.\cref{fig:tetramer}.
 \begin{figure}[H]   % H = place exactly here
     \centering
     \includegraphics[width=0.85\textwidth]{figures/scfv_car_tetramer_staining.pdf}

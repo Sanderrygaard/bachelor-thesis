@@ -113,8 +113,8 @@ The cell lines, media, and primers used in this project can be seen in \cref{tab
 
 
 \section{CAR creation in JURKAT T Cells}
-\subsection{Overview of mammalian display testing (tetramer stain)}
-%did i use mammalian display?
+\subsection{Overview of tetramer stain}
+
 Screening of the two CAR constructs was done using flow cytometry
 
 \subsection{pMHC targetting scFv - CAR vector design}
@@ -143,16 +143,16 @@ Transfection used Lipofectamine\texttrademark{} 3000 (Invitrogen, \#L3000075) ac
 Virus-containing supernatant was harvested \qty{24}{\hour} and \qty{48}{\hour} after transfection and concentrated with Lenti-X\texttrademark{} Concentrator (Takara Bio, \#631232) according to the manufacturer's protocol. The concentrated virus was resuspended in sterile PBS, divided into single-use aliquots and stored immediately at \qty{-20}{\celsius}.
 
 \subsection{Viral transduction and titration in Jurkat cells}
-Each virus batch was titrated in CD3 KO Jurkat- and TPR Jurkat cells (Signosis, \#SL-0032) to determine its functional titre. The titration consisted of a fivefold serial dilution series. A 1:25 starting dilution contained \qty{4}{\micro\litre} virus in \qty{96}{\micro\litre} R10 (\qty{100}{\micro\litre} in total), and each subsequent dilution was prepared by transferring \qty{40}{\micro\litre} of the previous dilution into \qty{160}{\micro\litre} R10, giving 1:25, 1:125, 1:625, 1:3125, 1:15\,625 and 1:78\,125.
+Each virus batch was titrated in CD3 KO Jurkat (Signosis, \#SL-0032) and TPR Jurkat cells~\cite{rosskopf2018jurkat}  to determine its functional titre. The titration consisted of a fivefold serial dilution series. A 1:25 starting dilution contained \qty{4}{\micro\litre} virus in \qty{96}{\micro\litre} R10 (\qty{100}{\micro\litre} in total), and each subsequent dilution was prepared by transferring \qty{40}{\micro\litre} of the previous dilution into \qty{160}{\micro\litre} R10, giving 1:25, 1:125, 1:625, 1:3125, 1:15\,625 and 1:78\,125.
 
 Jurkat cells were diluted to \qty{0.8e6}{cells\per\milli\litre} and seeded in \qty{50}{\micro\litre} (\num{40000} cells) per well in a 96-well U-bottom plate. Each well then received \qty{50}{\micro\litre} of the corresponding virus dilution, which halved the virus concentration and gave final dilutions of 1:50, 1:250, 1:1250, 1:6250, 1:31\,250 and 1:156\,250. Later the same day, each well received an additional \qty{100}{\micro\litre} R10.
 
 Transduction efficiency was assessed by flow cytometry through staining of the transduction marker tNGFR together with a near-infrared (NIR) viability dye. From each condition, \num{100000} cells were transferred to a new well and washed twice in FACS buffer. The cells were stained with \qty{30}{\micro\litre} antibody mix containing anti-tNGFR (BUV395, 1:120) and NIR viability dye (1:1000) for \qty{20}{\minute} on ice in the dark.\todo{Add supplier and catalogue numbers for the anti-NGFR antibody and the NIR viability dye.} After washing, ArC\texttrademark{} negative beads (ArC\texttrademark{} Amine Reactive Compensation Bead Kit, Invitrogen, \#A10346) were added as a reference for the NIR dye. The cells were washed once more in FACS buffer, resuspended in \qty{100}{\micro\litre} FACS buffer and acquired on a BD FACSDiscover\texttrademark{} A8 spectral cytometer. The analysis in FlowJo\texttrademark{} v10 (BD Biosciences) gated on live single cells and then on tNGFR\textsuperscript{+} cells to determine the transduction efficiency. The virus dilution that gave a transduction efficiency of \qtyrange{30}{40}{\percent} was selected for subsequent transductions, as this range keeps most transduced cells at a single integrated copy of the construct.
 
 \subsection{Production of pMHC tetramers}
-The pMHC tetramers were assembled from MHC monomers that had already been expressed and biotinylated. HLA-A*02:01 monomers carried the Y84C/A139C mutations, which form a disulfide bond that stabilises the empty molecule~\cite{saini2019empty}, whereas HLA-A*01:01 monomers carried a photocleavable peptide.
+The pMHC tetramers were assembled from MHC monomers that had already been expressed and biotinylated. HLA-A*02:01 monomers carried the Y84C mutation, which forms a disulfide bond that stabilises the empty molecule~\cite{saini2019empty}.
 
-Peptides were diluted to \qty{400}{\milli\molar} and monomers to \qty{200}{\milli\gram\per\milli\litre} in PBS\todo{Check these concentrations: \si{\micro\molar} and \si{\micro\gram\per\milli\litre} are the usual orders of magnitude.} and mixed 1:1. Peptide exchange took place for \qty{30}{\minute} at RT for HLA-A*02:01, and under UV light (\qty{366}{\nano\metre}) for \qty{60}{\minute} at RT for HLA-A*01:01. Each \qty{100}{\micro\litre} of pMHC received \qty{9}{\micro\litre} streptavidin-PE (BioLegend, \#405204) or streptavidin-APC (BioLegend, \#405243), followed by \qty{30}{\minute} of incubation at \qty{4}{\celsius}. D-biotin (\qty{25}{\micro\molar}; Sigma-Aldrich) then blocked any free biotin-binding sites. The tetramers were stored at \qty{-20}{\celsius} in \qty{5}{\percent} glycerol and \qty{0.5}{\percent} BSA.
+Peptides were diluted to \qty{400}{\milli\molar} and monomers to \qty{200}{\milli\gram\per\milli\litre} in PBS\todo{Check these concentrations: \si{\micro\molar} and \si{\micro\gram\per\milli\litre} are the usual orders of magnitude.} and mixed 1:1. Peptide exchange took place for \qty{30}{\minute} at RT for HLA-A*02:01. Each \qty{100}{\micro\litre} of pMHC received \qty{9}{\micro\litre} streptavidin-PE (BioLegend, \#405204) or streptavidin-APC (BioLegend, \#405243), followed by \qty{30}{\minute} of incubation at \qty{4}{\celsius}. D-biotin (\qty{25}{\micro\molar}; Sigma-Aldrich) then blocked any free biotin-binding sites. The tetramers were stored at \qty{-20}{\celsius} in \qty{5}{\percent} glycerol and \qty{0.5}{\percent} BSA.
 
 \section{KO protocol}
 The KO procedure was changed a few times througout the whole project, because we experienced low to no KO efficiency.
