@@ -13,7 +13,7 @@ List of methods:
 7. Iterate
 
 \section{KO guide design}
-
+\label{sec:ko-guide-design-methods}
 
 For the \acp{KO} we are interested in three Tumour asociated antigens, NY-ESO-1, PRAME, and GP100. Guides were designed using the tools CHOPCHOP and Benchling guide design, furthermore guide sequences were also taken from the Broad GPP human \ac{CRISPR} knockout library Jacquere~\cite{addgene_jacquere, drepanos2026balancing}. Each gene were inputted into the chopchop or benchling, in chopchop the best candidate up-stream of the epitope sequence was chosen based on their own ranking which combines/evaluates the scores of on- and off-targets. In Benchling the ranking was done manually by evaluating the same on- and off-targets. From each of these cnadidate guides, two final guides were chosen, making sure that one came from the self designed guides, and the other one coming from the ADDgene \ac{KO} library. Furthermore we made sure that these guides weren't overlapping.
 
@@ -143,6 +143,7 @@ Transfection used Lipofectamine\texttrademark{} 3000 (Invitrogen, \#L3000075) ac
 Virus-containing supernatant was harvested \qty{24}{\hour} and \qty{48}{\hour} after transfection and concentrated with Lenti-X\texttrademark{} Concentrator (Takara Bio, \#631232) according to the manufacturer's protocol. The concentrated virus was resuspended in sterile \ac{PBS}, divided into single-use aliquots and stored immediately at \qty{-20}{\celsius}.
 
 \subsection{Viral transduction and titration in Jurkat cells}
+\label{sec:viral-transduction-titration}
 Each virus batch was titrated in CD3 \ac{KO} Jurkat (Signosis, \#SL-0032) and \ac{TPR} Jurkat cells~\cite{rosskopf2018jurkat}  to determine its functional titre. The titration consisted of a fivefold serial dilution series. A 1:25 starting dilution contained \qty{4}{\micro\litre} virus in \qty{96}{\micro\litre} R10 (\qty{100}{\micro\litre} in total), and each subsequent dilution was prepared by transferring \qty{40}{\micro\litre} of the previous dilution into \qty{160}{\micro\litre} R10, giving 1:25, 1:125, 1:625, 1:3125, 1:15\,625 and 1:78\,125.
 
 Jurkat cells were diluted to \qty{0.8e6}{cells\per\milli\litre} and seeded in \qty{50}{\micro\litre} (\num{40000} cells) per well in a 96-well U-bottom plate. Each well then received \qty{50}{\micro\litre} of the corresponding virus dilution, which halved the virus concentration and gave final dilutions of 1:50, 1:250, 1:1250, 1:6250, 1:31\,250 and 1:156\,250. Later the same day, each well received an additional \qty{100}{\micro\litre} R10.

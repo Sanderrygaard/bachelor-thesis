@@ -11,8 +11,9 @@
 
 \addbibresource{references.bib}
 
-% Compile only selected chapters while drafting (faster builds):
-% \includeonly{chapters/02-materials-methods}
+% Compile only selected chapters while drafting: comment out the other
+% \input lines below (\includeonly no longer applies, since the chapters
+% use \input so that they can start mid-page)
 
 \begin{document}
 
@@ -31,13 +32,16 @@
 
 % ----------------------------------------------------------------- main
 \mainmatter
-\include{chapters/01-introduction}
-\include{chapters/02-materials-methods}
-\include{chapters/03-results}
-\include{chapters/04-discussion}
-\include{chapters/05-conclusion}
+\chaptersflowtrue % chapters run on (no forced page break); see preamble/packages.tex
+% \input instead of \include: \include always forces a page break
+\input{chapters/01-introduction}
+\input{chapters/02-materials-methods}
+\input{chapters/03-results}
+\input{chapters/04-discussion}
+\input{chapters/05-conclusion}
 
 % ----------------------------------------------------------------- back
+\clearpage\chaptersflowfalse % bibliography and appendices start on a new page
 \backmatter
 \printbibliography[heading=bibintoc]
 

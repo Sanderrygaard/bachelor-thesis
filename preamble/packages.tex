@@ -21,6 +21,19 @@
 \titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{\thechapter}{1em}{}
 \titlespacing*{\chapter}{0pt}{0pt}{1.5em}   % {left}{space above}{space below}
 
+% --- Run-on chapters: with \chaptersflowtrue (set in main.tex) a chapter
+%     starts on the same page as the previous one when space allows -------
+\usepackage{etoolbox}
+\usepackage{needspace}
+\newif\ifchaptersflow
+\makeatletter
+\patchcmd{\chapter}
+  {\if@openright\cleardoublepage\else\clearpage\fi}
+  {\ifchaptersflow\par\needspace{10\baselineskip}\addvspace{3\baselineskip}%
+   \else\if@openright\cleardoublepage\else\clearpage\fi\fi}
+  {}{\PackageWarning{thesis}{Could not patch \string\chapter}}
+\makeatother
+
 % --- Maths and units --------------------------------------------------
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{siunitx}
