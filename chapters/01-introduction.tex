@@ -4,7 +4,7 @@
 
 \section{The threat of cancer and proposed treatment}
 \label{sec:key_problem}
-Cancer is a major public health issue and was in 2024 estimated to account for one in six deaths globally~\cite{sung2026globocan}. There were an estimated 19.5 million new cancer cases and 9.7 million deaths in 2025, which is equivalent to one in five people developing cancer during their lifetime, and one in nine men and one in 13 women dying from cancer. The burden of cancer is growing: by 2050, the incidence burden is estimated to be around 34.4 million, which is an increase of 67\% from 2024. This change is partly driven by population ageing and growth, as well as changed exposure to risk factors such as tobacco, alcohol, obesity, and air pollution~\cite{sung2026globocan,who2024cancerburden}.
+Cancer is a major public health issue and was in 2024 estimated to account for one in six deaths globally~\cite{sung2026globocan}. There were an estimated 19.5 million new cancer cases and 9.7 million deaths in 2024, which is equivalent to one in five people developing cancer during their lifetime, and one in nine men and one in 13 women dying from cancer. The burden of cancer is growing: by 2050, the incidence burden is estimated to be around 34.4 million, which is an increase of 67\% from 2024. This change is partly driven by population ageing and growth, as well as changed exposure to risk factors such as tobacco, alcohol, obesity, and air pollution~\cite{sung2026globocan,who2024cancerburden}.
 
 Cancer is a complicated disease with a broad range of conditions. For decades, cancer treatment has relied on treatments such as surgery, radiotherapy and chemotherapy~\cite{arruebo2011assessment, sonkin2024cancer}. These remain among the most effective and most widely used treatments, but they often cause severe side effects. Chemotherapy, for example, causes acute toxicity in the skin, hair, bone marrow, blood and organs, as well as late, chronic toxicity~\cite{schirrmacher2019chemotherapy}. With the increased understanding of the immune system and cancer in the past decades, new approaches have been emerging in the field of cancer treatment, such as immune-mediated therapies. Immunotherapies include immune checkpoint inhibitors (ICIs), adoptive T cell therapies such as CAR T cells, and cancer vaccines. These therapies use the immune system's own ability to recognize and kill cancer cells. Engineered
 T cells, for example, target tumour antigens with high specificity, in contrast to the broad
@@ -35,7 +35,7 @@ T cells recognize antigens through their \acp{TCR} (\cref{fig:tcr}). The \ac{TCR
 
 Loading of \ac{MHC} happens within the cell, where proteins from the cell are degraded by proteasomes. Most peptides are degraded further by peptidases, but some survive by being transported into the \ac{ER} by the \ac{TAP}. In the \ac{ER}, the empty \ac{MHC} complex is assembled and stabilized by \ac{ER} chaperones, one of which is tapasin. Tapasin facilitates peptide delivery to \ac{MHC}-I in the \ac{ER} by interacting with \ac{TAP}. \Ac{MHC}-I molecules test the binding of many different peptides and release most of them until a peptide binds stably. When a peptide binds stably to \ac{MHC}-I, the chaperones are released and the \ac{pMHC} complex leaves the \ac{ER} for presentation on the cell surface (\cref{fig:mhc-pathway})~\cite{rock2016present,neefjes2011towards}.
 
-\begin{figure}[H]
+\begin{figure}[!t] % !t: top of the next page, text fills the space before it
     \centering
     % trim = {left bottom right top}: cuts each panel out of its PDF page
     % \mhcpanel{label}{image}: black frame with a bold letter in the top-left corner
@@ -220,10 +220,7 @@ Off-target scores are based on how Cas9 tolerates mismatches between guide and D
 
 \subsection{CRISPR in T cell engineering} 
 \label{sec:CRISPR-in-tcell-engineering}
-\Ac{CRISPR}-Cas9 (\cref{sec:crispr}) is also used to engineer \ac{CAR} T cells. Eyquem et al.\ used Cas9 together with a donor template to insert a CD19 \ac{CAR} into the \textit{TRAC} locus, which encodes the constant region of the TCR $\alpha$-chain. This removes the endogenous \ac{TCR}, and places the \ac{CAR} under the \ac{TCR}'s regulation, which gives uniform expression and lowers the \ac{CAR} on the surface after antigen encounter, so the cells avoid tonic signalling and exhaust later~\cite{eyquem2017targeting}.
-
-
-This knocks out the endogenous \ac{TCR} and puts the \ac{CAR} under the control of the \ac{TCR} promoter. The resulting T cells expressed the \ac{CAR} uniformly, showed no tonic signalling, exhausted later and controlled leukaemia in mice better than T cells given the \ac{CAR} with a retrovirus~\cite{eyquem2017targeting}.
+\Ac{CRISPR}-Cas9 (\cref{sec:crispr}) is also used to engineer \ac{CAR} T cells. Eyquem et al.\ used Cas9 together with a donor template to insert a CD19 \ac{CAR} into the \textit{TRAC} locus, which encodes the constant region of the TCR $\alpha$-chain. This knocks out the endogenous \ac{TCR} and places the \ac{CAR} under the control of the \ac{TCR} promoter. The resulting T cells expressed the \ac{CAR} uniformly and lowered it on the surface after antigen encounter, which prevented tonic signalling and delayed exhaustion. They also controlled leukaemia in mice better than T cells that received the \ac{CAR} by retroviral transduction~\cite{eyquem2017targeting}.
   
 
 

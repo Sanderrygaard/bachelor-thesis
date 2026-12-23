@@ -59,13 +59,23 @@ The cell lines, media, and primers used in this project can be seen in \cref{tab
     LB agar & \qty{5}{\gram\per\litre} yeast extract (Sigma-Aldrich, \#Y1625), \qty{10}{\gram\per\litre} tryptone (Gibco, \#211705), \qty{15}{\gram\per\litre} agar (Sigma-Aldrich, \#A1296), \qty{10}{\gram\per\litre} NaCl in Milli-Q water \\ \addlinespace
     R10 & RPMI 1640 medium (Gibco, \#61870010), \qty{1}{\percent} penicillin--streptomycin \num{10000}~U/mL (Gibco, \#15140122), \qty{10}{\percent} heat-inactivated foetal bovine serum (Biowest, \#S1520) \\ \addlinespace
     Sorting buffer & PBS, \qty{2}{\percent} FBS, \qty{2}{\milli\molar} EDTA, \qty{25}{\milli\molar} HEPES \\
+    \bottomrule
   \end{tabularx}
+\end{table}
+
+% second part of the same table (same number, no new entry in the list of tables)
+\begin{table}[htbp]
+  \ContinuedFloat
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption[]{Overview of cell lines, media, buffers, primers and KO guides used throughout the project (continued).}
 
   % ---- Primers ----
   \begin{tabularx}{\textwidth}{
       >{\raggedright\arraybackslash}p{7.3cm}
       >{\raggedright\arraybackslash}X}
-    \midrule
+    \toprule
     \rowcolor{gray!25}\multicolumn{2}{l}{\textbf{Primers}} \\
     \textit{Name} & \textit{Sequence (5$'$--3$'$)} \\
     \midrule
@@ -102,11 +112,12 @@ The cell lines, media, and primers used in this project can be seen in \cref{tab
 
 
 
+\NoBarrierSection % lets Table 2.1 float past this heading instead of leaving page 13 empty
 \section{CAR creation in Jurkat T cells}
 
 
 \subsection{pMHC-targeting scFv-CAR vector design}
-Two different \acp{Fab} were found, one for NY-ESO-1 and one for PRAME. For each \ac{Fab}, the \ac{VH} and \ac{VL} fragments were linked together with a G4S linker, effectively creating a \ac{scFv}. The sequences were codon-optimized using TWIST and ordered as synthetic gene fragments with BsmBI restriction sites, allowing seamless incorporation by Golden Gate assembly. Golden Gate assembly was performed with the lentiviral transfer vector MB03, which contains a CD8 leader, a \ac{scFv} cloning site, a 4-1BB costimulatory domain, the CD3$\zeta$ activation domain, a \ac{T2A} self-cleaving element and the transduction marker \ac{tNGFR} (\cref{fig:car-construct}). The \ac{T2A} allows the transduction marker to be transcribed along with the genes of interest, effectively making separate proteins from a single mRNA. Transcription of this construct is driven by a strong constitutive promoter, EF-1$\alpha$. Furthermore, the vector includes a cPPT-CTS sequence and a \ac{WPRE}.
+Two different \acp{Fab} were found, one for NY-ESO-1 and one for PRAME. For each \ac{Fab}, the \ac{VH} and \ac{VL} fragments were linked together with a G4S linker, effectively creating a \ac{scFv}. The sequences were codon-optimized using TWIST and ordered as synthetic gene fragments with BsmBI restriction sites, allowing seamless incorporation by Golden Gate assembly. Golden Gate assembly was performed with the lentiviral transfer vector MB03, which contains a CD8 leader, a \ac{scFv} cloning site, a 4-1BB costimulatory domain, the CD3$\zeta$ activation domain, a \ac{T2A} self-cleaving element and the transduction marker \ac{tNGFR} (\cref{fig:car-construct}). The \ac{T2A} element causes ribosomal skipping during translation, so the \ac{CAR} and the transduction marker are made as separate proteins from the same mRNA. Transcription of this construct is driven by a strong constitutive promoter, EF-1$\alpha$. Furthermore, the vector includes a cPPT-CTS sequence and a \ac{WPRE}.
 
 
 \begin{figure}[htbp]
@@ -118,8 +129,7 @@ Two different \acp{Fab} were found, one for NY-ESO-1 and one for PRAME. For each
 \end{figure}
 
 \subsection{CAR generation by Golden Gate assembly}
-NEBbridge\textregistered{} Golden Gate Assembly Kit BsmBI-V2 (NEB, \#E1602) was used to insert the \ac{scFv} constructs into the MB03 vector according to the manufacturer's protocol. The two MB03 vectors with the inserted \acp{scFv} were transformed into Stellar\texttrademark{} competent cells (Takara, \#636763) by heat shock according to the manufacturer's transformation protocol. Cells were plated on a 90~mm LB agar plate with 50 µg/mL carbenicillin (Gibco\texttrademark{}, \#10177012) and incubated at \qty{37}{\celsius} overnight. Following incubation, cells were scraped off the plates and collected in 20 mL LB broth (BD, \#244620), and the plasmids were extracted by miniprep (Qiagen, \#27206) according to the manufacturer's protocol. The yield was quantified by NanoDrop (Thermo Scientific NanoDrop 1000). Insertion of the \acp{scFv} was verified by \ac{PCR} ()%insert primers here 
-of fragments from the construct followed by Sanger sequencing validation.
+NEBbridge\textregistered{} Golden Gate Assembly Kit BsmBI-V2 (NEB, \#E1602) was used to insert the \ac{scFv} constructs into the MB03 vector according to the manufacturer's protocol. The two MB03 vectors with the inserted \acp{scFv} were transformed into Stellar\texttrademark{} competent cells (Takara, \#636763) by heat shock according to the manufacturer's transformation protocol. Cells were plated on a 90~mm LB agar plate with 50 µg/mL carbenicillin (Gibco\texttrademark{}, \#10177012) and incubated at \qty{37}{\celsius} overnight. Following incubation, cells were scraped off the plates and collected in 20 mL LB broth (BD, \#244620), and the plasmids were extracted by miniprep (Qiagen, \#27206) according to the manufacturer's protocol. The yield was quantified by NanoDrop (Thermo Scientific NanoDrop 1000). Insertion of the \acp{scFv} was verified by \ac{PCR} of fragments from the construct followed by Sanger sequencing validation.
 
 \subsection{Virus production in HEK 293T cells}
 \label{sec: virus production}
@@ -156,9 +166,9 @@ GP100, PRAME and NY-ESO-1 were knocked out by electroporation of the cell lines 
     \toprule
     Cell line & Program name & Buffer \\
     \midrule
-    FM3    & CM137 & P3 \\
-    FM93/2 & CM137 & P3 \\
-    A375   & FF120 & P3 \\
+    FM3    & CM-137 & P3 \\
+    FM93/2 & CM-137 & P3 \\
+    A375   & FF-120 & P3 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -167,7 +177,7 @@ GP100, PRAME and NY-ESO-1 were knocked out by electroporation of the cell lines 
 
 \paragraph{RNP assembly.} Each reaction contained \qty{1.2}{\micro\litre} \ac{gRNA} duplex and \qty{3.3}{\micro\litre} \ac{PBS}, to which \qty{1}{\micro\litre} Cas9 (\qty{50}{\micro\molar}, produced in-house) was added carefully and mixed by gentle swirling to avoid bubbles. The \ac{RNP} complexes formed during \qty{15}{\minute} of incubation at \ac{RT}. Addition of \qty{0.5}{\micro\litre} electroporation enhancer (\qty{200}{\micro\molar}) brought the final volume to \qty{6}{\micro\litre}, followed by at least \qty{1}{\minute} of incubation.
 
-\paragraph{Electroporation.} During \ac{RNP} formation, the cells were detached with trypsin-\ac{EDTA}, counted and transferred to a 96-well V-bottom plate at \num{1.0e6} cells per electroporation in the first experimental rounds and \num{2.0e5} cells in the later rounds. The cells were washed once in \ac{PBS} (\qty{100}{\xg}, \qty{10}{\minute}, \ac{RT}) and resuspended in \qty{20}{\micro\litre} P3 buffer with supplement equilibrated to \ac{RT}. Because P3 buffer is toxic to the cells, all subsequent steps were performed quickly. The \qty{6}{\micro\litre} \ac{RNP} mix was added to the cells, and the suspension was transferred to a Nucleocuvette\texttrademark{} strip, from which any air bubbles were removed. Electroporation took place on a Lonza 4D-Nucleofector\textregistered{} with program FF120 for A375 and CM137 for FM3 and FM93/2 (\cref{tab:electroporation}). FF120 is the manufacturer's recommended program for A375, whereas CM137 for FM3 and FM93/2 was selected in a $\beta_2$m knockout test (\cref{sec:b2m-control}).
+\paragraph{Electroporation.} During \ac{RNP} formation, the cells were detached with trypsin-\ac{EDTA}, counted and transferred to a 96-well V-bottom plate at \num{1.0e6} cells per electroporation in the first experimental rounds and \num{2.0e5} cells in the later rounds. The cells were washed once in \ac{PBS} (\qty{100}{\xg}, \qty{10}{\minute}, \ac{RT}) and resuspended in \qty{20}{\micro\litre} P3 buffer with supplement equilibrated to \ac{RT}. Because P3 buffer is toxic to the cells, all subsequent steps were performed quickly. The \qty{6}{\micro\litre} \ac{RNP} mix was added to the cells, and the suspension was transferred to a Nucleocuvette\texttrademark{} strip, from which any air bubbles were removed. Electroporation took place on a Lonza 4D-Nucleofector\textregistered{} with program FF-120 for A375 and CM-137 for FM3 and FM93/2 (\cref{tab:electroporation}). FF-120 is the manufacturer's recommended program for A375, whereas CM-137 for FM3 and FM93/2 was selected in a $\beta_2$m knockout test (\cref{sec:b2m-control}).
 
 \paragraph{Recovery.} Directly after electroporation, each cuvette received \qty{80}{\micro\litre} pre-warmed R10 without penicillin-streptomycin, and the cells recovered for \qty{15}{\minute} at \qty{37}{\celsius}. The cells were then transferred to pre-warmed R10 supplemented with an extra \qty{10}{\percent} \ac{FBS} (\qty{20}{\percent} \ac{FBS} in total), either a T25 flask containing \qty{10}{\milli\litre} (\num{1.0e6} cells, first experimental rounds) or a 6-well plate containing \qty{3}{\milli\litre} per well (\num{2.0e5} cells, later rounds), and each cuvette was rinsed with medium to recover all cells. The cells were cultured for at least \qty{48}{\hour} and fed with fresh medium every two to three days.
 
@@ -175,7 +185,7 @@ GP100, PRAME and NY-ESO-1 were knocked out by electroporation of the cell lines 
 
 \subsection{\texorpdfstring{$\beta_2$m}{β2m} knockout as a positive control}
 \label{sec:b2m-control}
-Knockout of $\beta_2$m served as a positive control for the \ac{KO} protocol and as a test of electroporation programs for FM3 and FM93/2. Loss of $\beta_2$-microglobulin abolishes surface expression of \ac{HLA} class I, which a surface stain detects readily, in contrast to the intracellular target antigens. FM3 and FM93/2 cells (\num{2.0e5} cells per electroporation) were electroporated as described above with each of the programs FF120, CM137 and EH100, using \ac{RNP} complexes containing a single $\beta_2$m guide (\texttt{GAGTAGCGCGAGCACAGCTA})~\cite{lee2022generation}, which had previously given efficient knockout in the lab. Based on this test, CM137 was used for all subsequent electroporations of FM3 and FM93/2.
+Knockout of $\beta_2$m served as a positive control for the \ac{KO} protocol and as a test of electroporation programs for FM3 and FM93/2. Loss of $\beta_2$-microglobulin abolishes surface expression of \ac{HLA} class I, which a surface stain detects readily, in contrast to the intracellular target antigens. FM3 and FM93/2 cells (\num{2.0e5} cells per electroporation) were electroporated as described above with each of the programs FF-120, CM-137 and EH-100, using \ac{RNP} complexes containing a single $\beta_2$m guide (\texttt{GAGTAGCGCGAGCACAGCTA})~\cite{lee2022generation}, which had previously given efficient knockout in the lab. Based on this test, CM-137 was used for all subsequent electroporations of FM3 and FM93/2.
 
 For the readout, \num{1e5} cells per condition were transferred to a 96-well U-bottom plate and washed twice in FACS buffer (\qty{500}{\xg}, \qty{5}{\minute}). The cells were stained in \qty{35}{\micro\litre} FACS buffer containing \ac{FITC}-conjugated anti-HLA-A,B,C (1:100) and \ac{NIR} viability dye (1:1000) for \qty{30}{\minute} on ice in the dark. BD\texttrademark{} CompBeads (OneComp) stained with \qty{1}{\micro\litre} antibody and ArC\texttrademark{} beads stained with \qty{1}{\micro\litre} \ac{NIR} dye, each in \qty{100}{\micro\litre} FACS buffer, served as compensation controls. After two further washes, the cells were resuspended in \qty{100}{\micro\litre} FACS buffer and acquired on a BD LSRFortessa\texttrademark{}. Unedited FM3 and FM93/2 cells served as reference. All flow cytometry data in this project were analysed in FlowJo\texttrademark{} v10 (BD Biosciences).
 
@@ -197,7 +207,7 @@ The \ac{PCR} products were purified with the QIAquick \ac{PCR} Purification Kit 
 
 The noise check measures how clean the \ac{KO} trace is. At each base 10--50~bp before the cut, it takes the share of the signal that does not belong to the expected \ac{WT} base. The median of these values had to be at most \qty{1}{\percent}, a limit between the passing traces (at most \qty{0.4}{\percent}) and the traces that failed this check (at least \qty{1.4}{\percent}).
 
-The mock-cut check runs the same \ac{TIDE} analysis at a pretend cut site 90~bp upstream of the real one. Any indels found there are false, so the value shows how much apparent editing a trace produces on its own. To set a limit, the mock cut ran on 18 pairs of \ac{WT} traces: for each of the three amplicons, the \ac{WT} trace of each cell line against those of the other two. Fourteen pairs gave at most \qty{0.08}{\percent}. The four pairs with A375 at the PRAME\_Chopchop amplicon gave \qtyrange{1.25}{1.86}{\percent}, because A375 carries a heterozygous \ac{SNP} 46~bp before that cut site. The highest \ac{WT} value, \qty{1.86}{\percent}, served as the limit for the mock-cut value of each \ac{KO} trace against its own \ac{WT} control.
+The mock-cut check runs the same \ac{TIDE} analysis at a pretend cut site 90~bp upstream of the real one. Any indels found there are false, so the value shows how much apparent editing a trace produces on its own. To set a limit, the mock cut ran on 18 pairs of \ac{WT} traces: for each of the three analysable amplicons (GP100 and the two PRAME amplicons), the \ac{WT} trace of each cell line against those of the other two. Fourteen pairs gave at most \qty{0.08}{\percent}. The four pairs with A375 at the PRAME\_Chopchop amplicon gave \qtyrange{1.25}{1.86}{\percent}, because A375 carries a heterozygous \ac{SNP} 46~bp before that cut site. The highest \ac{WT} value, \qty{1.86}{\percent}, served as the limit for the mock-cut value of each \ac{KO} trace against its own \ac{WT} control.
 
 A \ac{KO} trace passed quality control when it met both criteria; traces that failed either check are marked as \ac{QC} fail and are not reported as editing. Passing traces gave mock-cut values of at most \qty{0.23}{\percent} and failing traces at least \qty{2.9}{\percent}, so any limit between these two values gives the same result.
 

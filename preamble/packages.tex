@@ -56,6 +56,12 @@
 \usepackage{subcaption}
 \usepackage{float}
 \usepackage[section]{placeins}        % floats stay within their section
+% \NoBarrierSection before one \section lets pending floats pass that single heading
+\makeatletter
+\newcommand{\NoBarrierSection}{%
+  \global\let\@fb@secFB@saved\@fb@secFB
+  \gdef\@fb@secFB{\global\let\@fb@secFB\@fb@secFB@saved}}
+\makeatother
 
 % --- Code listings ----------------------------------------------------
 \usepackage{xcolor}
