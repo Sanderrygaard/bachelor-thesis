@@ -86,7 +86,7 @@ def parse_gate(pop):
 
 
 root = ET.parse(D / "24-Nov-2026.wsp").getroot()
-mats, samples = {}, {}
+mats, samples, ranges = {}, {}, {}
 for m in root.iter():
     if strip(m.tag) == "spilloverMatrix":
         mats.setdefault(attr(m, "name"), {attr(sp, "parameter"): {attr(c, "parameter"): float(attr(c, "value"))
@@ -108,9 +108,16 @@ for s in root.iter():
                         walk(pop, p)
     walk([c for c in s if strip(c.tag) == "SampleNode"][0], [])
     samples[fn] = pops
+    # display range of each linear axis: FlowJo stores ellipse gates in 256 channels of this range
+    ranges[fn] = {}
+    for tr in [c for c in s if strip(c.tag) == "Transformations"]:
+        for x in tr:
+            par = [attr(e, "name") for e in x.iter() if strip(e.tag) == "parameter"]
+            if strip(x.tag) == "linear" and par:
+                ranges[fn][par[0]] = (float(attr(x, "minRange")), float(attr(x, "maxRange")))
 
 
-def in_gate(df, g):
+def in_gate(df, g, rng=None):
     d = [x[0] for x in g["dims"]]
     if g["type"] == "RectangleGate":
         m = np.ones(len(df), bool)
@@ -124,8 +131,9 @@ def in_gate(df, g):
         xy = np.c_[disp(df[d[0]].values, d[0]), disp(df[d[1]].values, d[1])]
         v = np.array(g["verts"])
         return MPath(np.c_[disp(v[:, 0], d[0]), disp(v[:, 1], d[1])]).contains_points(xy)
-    if g["type"] == "EllipsoidGate":  # FlowJo stores ellipses in 256-channel display units
-        xy = np.c_[df[d[0]].values, df[d[1]].values] / 1024.0
+    if g["type"] == "EllipsoidGate":  # FlowJo stores ellipses in 256 display channels of each axis's range
+        sc = [(rng or {}).get(n, (0.0, 262144.0)) for n in d]
+        xy = np.column_stack([(df[n].values - lo) / ((hi - lo) / 256.0) for n, (lo, hi) in zip(d, sc)])
         f, e = np.array(g["foci"]), np.array(g["edge"])
         return np.linalg.norm(xy - f[0], axis=1) + np.linalg.norm(xy - f[1], axis=1) <= np.linalg.norm(e[0] - e[1])
 
@@ -140,7 +148,7 @@ def live_events(fn):
     masks = {}
     for path, _, g in samples[fn]:
         parent = "/".join(path.split("/")[:-1])
-        masks[path] = (masks[parent] if parent else np.ones(len(df), bool)) & in_gate(df, g)
+        masks[path] = (masks[parent] if parent else np.ones(len(df), bool)) & in_gate(df, g, ranges[fn])
     return df[masks[[k for k in masks if k.endswith("/LIVE")][0]]]
 
 
