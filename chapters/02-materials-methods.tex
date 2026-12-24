@@ -12,7 +12,7 @@ Each guide had to target a coding exon shared by the relevant transcripts and cu
 \subsection{Cell lines, media, etc.}
 The cell lines, media, and primers used in this project can be seen in \cref{tab:celllines-media}. All cell lines were cultured at \qty{37}{\celsius} in a 5\% CO\textsubscript{2} atmosphere with 80\% relative humidity. All suspension and adherent cancer cell lines were cultured in R10 and split at confluence every second or third day. Adherent cells were split using trypsin-\ac{EDTA} (Gibco\textsuperscript{TM}, \#25200056).
 
-\begin{table}[!t] % !t: top of the page that follows the cell-culture paragraph
+\begin{table}[p] % p: fills the page that follows the cell-culture paragraph
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
@@ -33,15 +33,15 @@ The cell lines, media, and primers used in this project can be seen in \cref{tab
     \textit{Name} & \textit{Description} & \textit{Type} & \textit{Species} & \textit{Tissue} & \textit{Growth} & \textit{Reference} \\
     \midrule
     CD3 KO Jurkat & Jurkat cell line, blood, male with acute T cell leukaemia, CD3 locus knockout
-      & Cell line & Human & Blood & Suspension, RPMI & CVCL\_0065 \\ \addlinespace
+      & Cell line & Human & Blood & Suspension, RPMI & CVCL\_0065 \\[2pt]
     TPR Jurkat & Triple parameter reporter line derived from Jurkat 76 (no endogenous TCR); NF-$\kappa$B, NFAT and AP-1 activity reported by CFP, eGFP and mCherry
-      & Cell line & Human & Blood & Suspension, RPMI & \cite{rosskopf2018jurkat} \\ \addlinespace
+      & Cell line & Human & Blood & Suspension, RPMI & \cite{rosskopf2018jurkat} \\[2pt]
     HEK 293T & Foetal, female, embryonic kidney cells transfected with adenovirus 5 DNA
-      & Cell line & Human & Foetal kidney & Adherent, RPMI & CVCL\_0063 \\ \addlinespace
+      & Cell line & Human & Foetal kidney & Adherent, RPMI & CVCL\_0063 \\[2pt]
     A375 & Malignant melanoma, female; HLA-A*02:01\textsuperscript{+}; NY-ESO-1\textsuperscript{+}~\cite{johansen2025denovo, bps_nyeso1ko}, PRAME\textsuperscript{+}~\cite{lee2024tumor}, GP100\textsuperscript{$-$}~\cite{zhai1996antigen}
-      & Cell line & Human & Skin & Adherent, RPMI & CRL-1619 \\ \addlinespace
+      & Cell line & Human & Skin & Adherent, RPMI & CRL-1619 \\[2pt]
     FM3 & Malignant melanoma, female; HLA-A*02:01\textsuperscript{+}; GP100\textsuperscript{+}~\cite{schaft2013altered}, PRAME\textsuperscript{+}~\cite{kessler2001efficient}, NY-ESO-1\textsuperscript{$-$}~\cite{poncette2019effective}
-      & Cell line & Human & Skin & Adherent, RPMI & CVCL\_2046 \\ \addlinespace
+      & Cell line & Human & Skin & Adherent, RPMI & CVCL\_2046 \\[2pt]
     FM93/2 & Malignant melanoma, sex of donor not reported; HLA-A*02:01\textsuperscript{+}; GP100\textsuperscript{+}~\cite{gloger2016mass}, NY-ESO-1\textsuperscript{+}, PRAME\textsuperscript{+}, SLLQHLIGL not detected~\cite{gloger2016mass}
       & Cell line & Human & Skin & Adherent, RPMI & CVCL\_C617 \\
   \end{tabularx}
@@ -59,42 +59,42 @@ The cell lines, media, and primers used in this project can be seen in \cref{tab
     LB agar & \qty{5}{\gram\per\litre} yeast extract (Sigma-Aldrich, \#Y1625), \qty{10}{\gram\per\litre} tryptone (Gibco, \#211705), \qty{15}{\gram\per\litre} agar (Sigma-Aldrich, \#A1296), \qty{10}{\gram\per\litre} NaCl in Milli-Q water \\ \addlinespace
     R10 & RPMI 1640 medium (Gibco, \#61870010), \qty{1}{\percent} penicillin--streptomycin \num{10000}~U/mL (Gibco, \#15140122), \qty{10}{\percent} heat-inactivated foetal bovine serum (Biowest, \#S1520) \\ \addlinespace
     Sorting buffer & PBS, \qty{2}{\percent} FBS, \qty{2}{\milli\molar} EDTA, \qty{25}{\milli\molar} HEPES \\
+  \end{tabularx}
+
+  % ---- Primers ----
+  \begin{tabularx}{\textwidth}{
+      >{\raggedright\arraybackslash}p{7.3cm}
+      >{\raggedright\arraybackslash}X}
+    \midrule
+    \rowcolor{gray!25}\multicolumn{2}{l}{\textbf{Primers}} \\
+    \textit{Name} & \textit{Sequence (5$'$--3$'$)} \\
+    \midrule
+    PRAME\_fwd\_1    & \texttt{TCCAGTAGAGGTGCTCGTAGA} \\
+    PRAME\_rev\_1    & \texttt{ATGTGATACCATGCTTGGGGAC} \\ \addlinespace[2pt]
+    PRAME\_fwd\_2    & \texttt{GAGGTCTGTGTTGGACCCTG} \\
+    PRAME\_rev\_2    & \texttt{ACGTGGGTCAGATTGCTCAG} \\ \addlinespace[2pt]
+    GP100\_fwd\_1    & \texttt{CCTACCCCATGGAATGCCTC} \\
+    GP100\_rev\_1    & \texttt{CCACACCCTCCAACTCCAAG} \\ \addlinespace[2pt]
+    NY-ESO-1\_fwd\_1 & \texttt{TGGGTGGGGTGTGCTACT} \\
+    NY-ESO-1\_rev\_1 & \texttt{CATGTAAGCCGTCCTCCTCC} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 % second part of the same table (same number, no new entry in the list of tables)
-\begin{table}[!htb] % continued part may float; text fills the page before it
+\begin{table}[!t] % top of the page right after part 1
   \ContinuedFloat
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
   \caption[]{Overview of cell lines, media, buffers, primers and KO guides used throughout the project (continued).}
 
-  % ---- Primers ----
-  \begin{tabularx}{\textwidth}{
-      >{\raggedright\arraybackslash}p{7.3cm}
-      >{\raggedright\arraybackslash}X}
-    \toprule
-    \rowcolor{gray!25}\multicolumn{2}{l}{\textbf{Primers}} \\
-    \textit{Name} & \textit{Sequence (5$'$--3$'$)} \\
-    \midrule
-    PRAME\_fwd\_1    & \texttt{TCCAGTAGAGGTGCTCGTAGA} \\
-    PRAME\_rev\_1    & \texttt{ATGTGATACCATGCTTGGGGAC} \\ \addlinespace
-    PRAME\_fwd\_2    & \texttt{GAGGTCTGTGTTGGACCCTG} \\
-    PRAME\_rev\_2    & \texttt{ACGTGGGTCAGATTGCTCAG} \\ \addlinespace
-    GP100\_fwd\_1    & \texttt{CCTACCCCATGGAATGCCTC} \\
-    GP100\_rev\_1    & \texttt{CCACACCCTCCAACTCCAAG} \\ \addlinespace
-    NY-ESO-1\_fwd\_1 & \texttt{TGGGTGGGGTGTGCTACT} \\
-    NY-ESO-1\_rev\_1 & \texttt{CATGTAAGCCGTCCTCCTCC} \\
-  \end{tabularx}
-
   % ---- KO guides ----
   \begin{tabularx}{\textwidth}{
       >{\raggedright\arraybackslash}p{3.0cm}
       >{\raggedright\arraybackslash}p{4.0cm}
       >{\raggedright\arraybackslash}X}
-    \midrule
+    \toprule
     \rowcolor{gray!25}\multicolumn{3}{l}{\textbf{KO guides}} \\
     \textit{Gene} & \textit{ID} & \textit{Guide sequence (5$'$--3$'$)} \\
     \midrule
