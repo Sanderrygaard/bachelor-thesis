@@ -22,14 +22,16 @@
 \titlespacing*{\chapter}{0pt}{0pt}{1.5em}   % {left}{space above}{space below}
 
 % --- Run-on chapters: with \chaptersflowtrue (set in main.tex) a chapter
-%     starts on the same page as the previous one when space allows -------
+%     starts on the same page as the previous one when space allows.
+%     (No \needspace here: it pushed whole chapter openings onto the next
+%     page when a float was waiting. If a chapter heading ever lands alone at
+%     the bottom of a page, put \clearpage before that chapter's \input.) ---
 \usepackage{etoolbox}
-\usepackage{needspace}
 \newif\ifchaptersflow
 \makeatletter
 \patchcmd{\chapter}
   {\if@openright\cleardoublepage\else\clearpage\fi}
-  {\ifchaptersflow\par\needspace{10\baselineskip}\addvspace{3\baselineskip}%
+  {\ifchaptersflow\par\addvspace{3\baselineskip}%
    \else\if@openright\cleardoublepage\else\clearpage\fi\fi}
   {}{\PackageWarning{thesis}{Could not patch \string\chapter}}
 \makeatother
@@ -93,8 +95,8 @@
 \usepackage[printonlyused,withpage]{acronym}
 
 % --- Drafting notes (switch to [disable] for the final version) -------
-\usepackage[colorinlistoftodos,textsize=footnotesize]{todonotes}
-% \usepackage[disable]{todonotes}
+%\usepackage[colorinlistoftodos,textsize=footnotesize]{todonotes}
+\usepackage[disable]{todonotes}
 
 % --- Bibliography -----------------------------------------------------
 \usepackage[

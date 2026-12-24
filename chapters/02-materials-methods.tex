@@ -12,7 +12,7 @@ Each guide had to target a coding exon shared by the relevant transcripts and cu
 \subsection{Cell lines, media, etc.}
 The cell lines, media, and primers used in this project can be seen in \cref{tab:celllines-media}. All cell lines were cultured at \qty{37}{\celsius} in a 5\% CO\textsubscript{2} atmosphere with 80\% relative humidity. All suspension and adherent cancer cell lines were cultured in R10 and split at confluence every second or third day. Adherent cells were split using trypsin-\ac{EDTA} (Gibco\textsuperscript{TM}, \#25200056).
 
-\begin{table}[htbp]
+\begin{table}[!t] % !t: top of the page that follows the cell-culture paragraph
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
@@ -64,7 +64,7 @@ The cell lines, media, and primers used in this project can be seen in \cref{tab
 \end{table}
 
 % second part of the same table (same number, no new entry in the list of tables)
-\begin{table}[htbp]
+\begin{table}[!htb] % continued part may float; text fills the page before it
   \ContinuedFloat
   \centering
   \small
@@ -112,7 +112,7 @@ The cell lines, media, and primers used in this project can be seen in \cref{tab
 
 
 
-\NoBarrierSection % lets Table 2.1 float past this heading instead of leaving page 13 empty
+\NoBarrierSection % lets the continued part of Table 2.1 float past this heading
 \section{CAR creation in Jurkat T cells}
 
 
@@ -124,7 +124,7 @@ Two different \acp{Fab} were found, one for NY-ESO-1 and one for PRAME. For each
     \centering
     % trim = {left bottom right top}: crops the empty space around the drawing
     \includegraphics[width=\textwidth, trim={10pt 255pt 20pt 145pt}, clip]{figures/SCFV FAB JURKAT genesetup.pdf}
-    \caption[Gene construct for CAR expression in Jurkat T cells.]{Gene construct for CAR expression in Jurkat T cells, encoded in the lentiviral transfer vector MB03. The EF-1$\alpha$ promoter drives expression of a Kozak sequence, a CD8 leader (CD8L), the scFv cloning site flanked by BsmBI restriction sites, a linker with the CD8 transmembrane domain (CD8 TM), the 4-1BB and CD3 signalling domains, a T2A self-cleaving peptide and the transduction marker tNGFR.}
+    \caption[Gene construct for CAR expression in Jurkat T cells.]{Gene construct for CAR expression in Jurkat T cells, encoded in the lentiviral transfer vector MB03. The EF-1$\alpha$ promoter drives expression of a Kozak sequence, a CD8 leader (CD8L), the scFv cloning site flanked by BsmBI restriction sites, a linker with the CD8 transmembrane domain (CD8 TM), the 4-1BB and CD3 signalling domains, a T2A self-cleaving peptide and the transduction marker tNGFR. Created in BioRender.com.}
     \label{fig:car-construct}
 \end{figure}
 
@@ -156,19 +156,19 @@ Peptides were diluted to \qty{400}{\micro\molar} and monomers to \qty{200}{\micr
 Screening of the two \ac{CAR} constructs was done using flow cytometry.
 
 \section{KO protocol}
-GP100, PRAME and NY-ESO-1 were knocked out by electroporation of the cell lines with Cas9 \ac{RNP} complexes. For each target gene, the two guides listed in \cref{tab:celllines-media} were combined in equal amounts.
+GP100, PRAME and NY-ESO-1 were knocked out by electroporation of the cell lines with Cas9 \ac{RNP} complexes. In rounds 1 and 2, the two guides of each target gene (\cref{tab:celllines-media}) were combined in equal amounts; in round 3, the Addgene guide was used alone (\cref{tab:ko-rounds}).
 
 \begin{table}[htbp]
   \centering
-  \caption{Electroporation program and buffer used for each cell line.}
+  \caption{Electroporation program and buffer used for each cell line in the knockout rounds.}
   \label{tab:electroporation}
-  \begin{tabular}{lll}
+  \begin{tabular}{llll}
     \toprule
-    Cell line & Program name & Buffer \\
+    Cell line & Program, round 1 & Program, rounds 2 and 3 & Buffer \\
     \midrule
-    FM3    & CM-137 & P3 \\
-    FM93/2 & CM-137 & P3 \\
-    A375   & FF-120 & P3 \\
+    FM3    & FF-120 & CM-137 & P3 \\
+    FM93/2 & FF-120 & CM-137 & P3 \\
+    A375   & FF-120 & FF-120 & P3 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -177,9 +177,9 @@ GP100, PRAME and NY-ESO-1 were knocked out by electroporation of the cell lines 
 
 \paragraph{RNP assembly.} Each reaction contained \qty{1.2}{\micro\litre} \ac{gRNA} duplex and \qty{3.3}{\micro\litre} \ac{PBS}, to which \qty{1}{\micro\litre} Cas9 (\qty{50}{\micro\molar}, produced in-house) was added carefully and mixed by gentle swirling to avoid bubbles. The \ac{RNP} complexes formed during \qty{15}{\minute} of incubation at \ac{RT}. Addition of \qty{0.5}{\micro\litre} electroporation enhancer (\qty{200}{\micro\molar}) brought the final volume to \qty{6}{\micro\litre}, followed by at least \qty{1}{\minute} of incubation.
 
-\paragraph{Electroporation.} During \ac{RNP} formation, the cells were detached with trypsin-\ac{EDTA}, counted and transferred to a 96-well V-bottom plate at \num{1.0e6} cells per electroporation in the first experimental rounds and \num{2.0e5} cells in the later rounds. The cells were washed once in \ac{PBS} (\qty{100}{\xg}, \qty{10}{\minute}, \ac{RT}) and resuspended in \qty{20}{\micro\litre} P3 buffer with supplement equilibrated to \ac{RT}. Because P3 buffer is toxic to the cells, all subsequent steps were performed quickly. The \qty{6}{\micro\litre} \ac{RNP} mix was added to the cells, and the suspension was transferred to a Nucleocuvette\texttrademark{} strip, from which any air bubbles were removed. Electroporation took place on a Lonza 4D-Nucleofector\textregistered{} with program FF-120 for A375 and CM-137 for FM3 and FM93/2 (\cref{tab:electroporation}). FF-120 is the manufacturer's recommended program for A375, whereas CM-137 for FM3 and FM93/2 was selected in a $\beta_2$m knockout test (\cref{sec:b2m-control}).
+\paragraph{Electroporation.} During \ac{RNP} formation, the cells were detached with trypsin-\ac{EDTA}, counted and transferred to a 96-well V-bottom plate at \num{1.0e6} cells per electroporation in round 1 and \num{2.0e5} cells in rounds 2 and 3. The cells were washed once in \ac{PBS} (\qty{100}{\xg}, \qty{10}{\minute}, \ac{RT}) and resuspended in \qty{20}{\micro\litre} P3 buffer with supplement equilibrated to \ac{RT}. Because P3 buffer is toxic to the cells, all subsequent steps were performed quickly. The \qty{6}{\micro\litre} \ac{RNP} mix was added to the cells, and the suspension was transferred to a Nucleocuvette\texttrademark{} strip, from which any air bubbles were removed. Electroporation took place on a Lonza 4D-Nucleofector\textregistered{} (\cref{tab:electroporation}). In round 1, all cell lines were electroporated with program FF-120, the manufacturer's recommended program for A375. From round 2 onwards, FM3 and FM93/2 were electroporated with CM-137, selected in a $\beta_2$m knockout test (\cref{sec:b2m-control}), whereas A375 kept FF-120.
 
-\paragraph{Recovery.} Directly after electroporation, each cuvette received \qty{80}{\micro\litre} pre-warmed R10 without penicillin-streptomycin, and the cells recovered for \qty{15}{\minute} at \qty{37}{\celsius}. The cells were then transferred to pre-warmed R10 supplemented with an extra \qty{10}{\percent} \ac{FBS} (\qty{20}{\percent} \ac{FBS} in total), either a T25 flask containing \qty{10}{\milli\litre} (\num{1.0e6} cells, first experimental rounds) or a 6-well plate containing \qty{3}{\milli\litre} per well (\num{2.0e5} cells, later rounds), and each cuvette was rinsed with medium to recover all cells. The cells were cultured for at least \qty{48}{\hour} and fed with fresh medium every two to three days.
+\paragraph{Recovery.} Directly after electroporation, each cuvette received \qty{80}{\micro\litre} pre-warmed R10 without penicillin-streptomycin, and the cells recovered for \qty{15}{\minute} at \qty{37}{\celsius}. The cells were then transferred to pre-warmed R10 supplemented with an extra \qty{10}{\percent} \ac{FBS} (\qty{20}{\percent} \ac{FBS} in total), either a T25 flask containing \qty{10}{\milli\litre} (\num{1.0e6} cells, round 1) or a 6-well plate containing \qty{3}{\milli\litre} per well (\num{2.0e5} cells, rounds 2 and 3), and each cuvette was rinsed with medium to recover all cells. The cells were cultured for at least \qty{48}{\hour} and fed with fresh medium every two to three days.
 
 \paragraph{Cuvette cleaning.} Nucleocuvette\texttrademark{} strips were reused after cleaning. Each well was rinsed with \qty{200}{\micro\litre} \ac{PBS}, filled with \qty{200}{\micro\litre} \qty{70}{\percent} ethanol for \qty{5}{\minute} and washed twice with \qty{200}{\micro\litre} Milli-Q water.
 
@@ -220,3 +220,5 @@ Protein expression of GP100, PRAME and NY-ESO-1 was assessed by intracellular st
 The FCS files of the intracellular stains of the round~1 and round~2 pools and of the antibody titration were reanalysed in Python with the gates of their FlowJo workspaces. Each sample was compensated with the spillover matrix of its workspace and gated on cells and single cells; the samples of the round~1 stain and of the titration first passed the FlowAI quality gate of their workspace. For the round~1 stain, the figure shows the quadrant gates on antibody against mCherry that were set in FlowJo, with the percentage of single cells in each quadrant. For the NY-ESO-1 stain of the round~2 pools, one NY-ESO-1 gate at the 99th percentile of the stained FM3 \ac{WT} cells, the line expected to lack NY-ESO-1, replaced the FlowJo quadrant gates, because no HEK 293T cells had been added and the mCherry threshold divided the FM3 population (\qtyrange{31}{36}{\percent} of FM3 cells fell below it). The gates of the round~1 stain used a separate threshold for each cell line, so their percentages compare \ac{WT} with \ac{KO} within a line, not one line with another. Signals were displayed on a logicle scale ($T = 262144$, $M = 4.42$, $W = 0.5$), which approximates the biexponential display of FlowJo. To compare cell lines, each stained sample was also summarized by its median signal divided by the median of the unstained sample of the same cell line (\cref{tab:stain-summary}). In the titration, melanoma cells and HEK 293T cells were separated by one mCherry threshold for every well (compensated signal 511), because the quadrant gates of that workspace differ between wells. The staining index~\cite{maecker2004selecting} of each well was the median signal of the melanoma cells minus that of the HEK 293T cells, divided by twice the robust standard deviation of the HEK 293T cells, taken as half the distance between their 15.87th and 84.13th percentiles. Because \qtyrange{27}{32}{\percent} of unstained FM3 cells fell below the mCherry threshold, against \qty{0.3}{\percent} of A375 cells, the HEK 293T cells of the A375 well with the same antibody and dilution served as the negative population for every sample. In the FM3 wells stained for GP100, mCherry\textsuperscript{$-$} cells with low side scatter (below \num{50000}), mostly HEK 293T cells, had medians within \qty{9}{\percent} of the same cells in the A375 wells. The anti-NY-ESO-1 antibody of the round~2 stain was read in the \ac{PE} channel, in agreement with its compensation control and gates. The script \texttt{stain\_flow\_figures.py} reproduces all stain figures and writes \texttt{stain\_summary.csv}.
 
 \paragraph{Antibody titration.} The manufacturer recommends a 1:5000 dilution for both the anti-PRAME and the anti-GP100 antibody, which is unusually high for flow cytometry, and the first stains gave ambiguous results. Both antibodies were therefore titrated in twofold steps from 1:100 to 1:12\,800 on unedited FM3 and A375 cells and on FM3 PRAME \ac{KO} cells. Each well additionally received \num{5e4} HEK 293T cells as an internal negative population. The staining procedure was otherwise identical to the one above, with unstained cells and single-stained beads as controls.
+
+\paragraph{Code availability.} All analysis scripts used in this thesis (the TIDE re-analysis, the re-analysis of the flow cytometry files and the figure scripts, including the gating strategy in \cref{app:gating}) are available at \url{https://github.com/Sanderrygaard/bachelor-thesis/tree/ae87a00e01bdb1b91e36863c4d14bfe2c6fc6340/code}.

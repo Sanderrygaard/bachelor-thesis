@@ -6,7 +6,7 @@
 The host lab focuses on immune therapies with \acp{miBd} (such as \acp{CAR} with \acp{miBd} instead of \acp{scFv}~\cite{johansen2025denovo}). To test the \ac{miBd} \acp{CAR}, a parallel system is needed to benchmark the \ac{miBd} designs against. Most \ac{CAR} systems are designed using \acp{scFv}, so \acp{scFv} that have the same pMHC target as the host lab's miBds are essential. In this project, two \acp{scFv} were designed from \ac{Fab} fragments and inserted into a \ac{CAR} construct (\cref{fig:scfv-car}).
 
 \subsection{Virus titration: picking the population with the right transduction efficiency}
-The \ac{scFv} was cloned into the lentiviral transfer vector MB03 as a 4-1BB CAR construct (\cref{fig:scfv-car}). Transducing \ac{TPR} Jurkat and Jurkat cells with a fivefold dilution series (1:50 to 1:156\,250, \cref{sec:viral-transduction-titration}) gave tNGFR\textsuperscript{+} expression ranging from \qtyrange{0.25}{46.4}{\percent}. As expected, transduction scaled with virus dose across the dilution range. The populations chosen for all subsequent experiments were \ac{scFv} Jurkat and \ac{TPR} Jurkat at 1:50 dilution, with transduction rates of 28.9\% and 41.4\%, respectively, and the PRAME \ac{scFv} TPR and Jurkat cells at 1:250 dilution, with transduction rates of 21.9\% and 14.4\%, respectively (\cref{fig:titration-plot}). These populations were chosen because transduction efficiencies of $\sim$40\% make single-copy integration the most likely outcome in positive cells.
+The \ac{scFv} was cloned into the lentiviral transfer vector MB03 as a 4-1BB CAR construct (\cref{fig:scfv-car}). Transducing \ac{TPR} Jurkat and Jurkat cells with a fivefold dilution series (1:50 to 1:156\,250, \cref{sec:viral-transduction-titration}) gave tNGFR\textsuperscript{+} expression ranging from \qtyrange{0.25}{46.4}{\percent}. As expected, transduction scaled with virus dose across the dilution range. The populations chosen for all subsequent experiments were NY-ESO-1 \ac{scFv} Jurkat and \ac{TPR} Jurkat at 1:50 dilution, with transduction rates of 28.9\% and 41.4\%, respectively, and the PRAME \ac{scFv} TPR and Jurkat cells at 1:250 dilution, with transduction rates of 21.9\% and 14.4\%, respectively (\cref{fig:titration-plot}). These populations were chosen because transduction efficiencies of $\sim$40\% make single-copy integration the most likely outcome in positive cells.
 
 \begin{figure}[!htb] % floats instead of H, so the chapter can start on the previous page
     \centering
@@ -24,7 +24,7 @@ The \ac{scFv} was cloned into the lentiviral transfer vector MB03 as a 4-1BB CAR
         \caption{}
         \label{fig:titration-plot}
     \end{subfigure}
-    \caption[scFv-CAR design and lentiviral titration in Jurkat and TPR Jurkat cells.]{scFv-CAR design and lentiviral titration in Jurkat and TPR Jurkat cells. (a)~Schematic of the scFv-CAR: a PRAME- or NY-ESO-1-specific scFv anchored in the membrane by the CD8 transmembrane domain (CD8 TM), followed by the intracellular 4-1BB costimulatory domain and the CD3$\zeta$ signalling domain. (b)~Transduction efficiency, measured as the percentage of tNGFR\textsuperscript{+} cells, for the PRAME (red) and NY-ESO-1 (blue) scFv-CAR constructs across a fivefold virus dilution series from 1:50 to 1:156\,250. Filled circles and solid lines show Jurkat cells; open squares and dashed lines show TPR Jurkat cells. Grey rings mark the conditions kept for further use. (a)~Created in BioRender.}
+    \caption[scFv-CAR design and lentiviral titration in Jurkat and TPR Jurkat cells.]{scFv-CAR design and lentiviral titration in Jurkat and TPR Jurkat cells. (a)~Schematic of the scFv-CAR: a PRAME- or NY-ESO-1-specific scFv anchored in the membrane by the CD8 transmembrane domain (CD8 TM), followed by the intracellular 4-1BB costimulatory domain and the CD3$\zeta$ signalling domain. (b)~Transduction efficiency, measured as the percentage of tNGFR\textsuperscript{+} cells, for the PRAME (red) and NY-ESO-1 (blue) scFv-CAR constructs across a fivefold virus dilution series from 1:50 to 1:156\,250. Filled circles and solid lines show Jurkat cells; open squares and dashed lines show TPR Jurkat cells. Grey rings mark the conditions kept for further use. Panel~(a) created in BioRender.com.}
     \label{fig:titration}
 \end{figure}
 
@@ -45,7 +45,7 @@ To show that the \ac{pMHC}-targeting \ac{scFv} \acp{CAR} and the in-house \ac{mi
 \label{sec:ko-guide-design}
 Two guides were designed for each target gene, with the aim of getting high efficiency from at least one of the guides per gene. For each gene, one of the guides was designed using either CHOPCHOP or the Benchling \ac{CRISPR} guide tool~\cite{labun2019chopchop, benchling2026}. The other guide for each gene was picked from the Broad GPP human knockout library Jacquere~\cite{addgene_jacquere}.
 
-\begin{table}[H]
+\begin{table}[!htb] % floats instead of H, so the text fills the page before it
   \centering
   \caption[Origin and predicted scores of the knockout guides.]{Origin and predicted scores of the knockout guides. Guide names give the design source; the Addgene guides come from the Jacquere library~\cite{addgene_jacquere}. Exon numbers refer to the canonical Ensembl transcript (GRCh38). Cut position is the amino acid at the Cas9 cut site, and epitope start is the first amino acid of the HLA-A*02:01 epitope targeted by the scFv-CARs. On-target scores (Rule Set 2~\cite{doench2016}) come from CRISPOR~\cite{concordet2018crispor} (version 5.2, GRCh38), which scored all six guides in their genomic context; specificity scores~\cite{hsu2013} come from Benchling~\cite{benchling2026}. Both range from 0 to 100.}
   \label{tab:ko-guides}
@@ -88,19 +88,18 @@ Three rounds of knockouts were performed on the target genes during this project
 
 \begin{table}[htbp]
   \centering
-  \caption[Overview of the knockout rounds.]{Overview of the knockout rounds. All rounds used RNPs with Cas9 and crRNA:tracrRNA duplexes (\cref{sec:ko-pcr}). ``Both'' means a 1:1 mix of the two guides of each gene (\cref{tab:ko-guides}); round 3 used the Addgene guide alone. Dates of sequencing are the dates of the sequencing runs.}
+  \caption[Overview of the knockout rounds.]{Overview of the knockout rounds. All rounds used RNPs with Cas9 and crRNA:tracrRNA duplexes (\cref{sec:ko-pcr}). ``Both'' means a 1:1 mix of the two guides of each gene (\cref{tab:ko-guides}); round 3 used the Addgene guide alone.}
   
   \label{tab:ko-rounds}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
-  \begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}l>{\raggedright\arraybackslash}p{1.5cm}@{}}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}l@{}}
     \toprule
-    Round & Date & Cells & Cell line: target genes & Program & Guides & Sequenced \\
+    Round & Cells & Cell line: target genes & Program & Guides \\
     \midrule
-    1 & 13 Oct & \num{1.0e6}, T25   & FM3: GP100, PRAME; FM93/2: GP100 & FF-120 & both & 30 Oct, 13 Nov \\
-    1 & 30 Oct & \num{1.0e6}, T25   & A375: GP100, PRAME, NY-ESO-1; FM3: NY-ESO-1; FM93/2: PRAME, NY-ESO-1 & FF-120 & both & 13 Nov (PRAME) \\
-    2 & 20 Nov & \num{2.0e5}, 6-well & FM3, FM93/2, A375: GP100, PRAME; FM3, FM93/2: NY-ESO-1 & CM-137; A375: FF-120 & both & 25 Nov, 8 Dec \\
-    3 & 27 Nov & \num{2.0e5}, 6-well & FM93/2: GP100, NY-ESO-1; A375: PRAME & CM-137; A375: FF-120 & Addgene & 7 Dec \\
+    1 & \num{1.0e6}, T25   & FM3, FM93/2, A375: GP100, PRAME, NY-ESO-1 & FF-120 & both \\
+    2 & \num{2.0e5}, 6-well & FM3, FM93/2, A375: GP100, PRAME; FM3, FM93/2: NY-ESO-1 & CM-137; A375: FF-120 & both \\
+    3 & \num{2.0e5}, 6-well & FM93/2: GP100, NY-ESO-1; A375: PRAME & CM-137; A375: FF-120 & Addgene \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -120,7 +119,7 @@ Cas9 indels lie within a few base pairs of the break, so the Sanger trace of an 
 \label{sec:first-ko-round}
 KO round 1 used \num{1.0e6} cells per electroporation, program FF-120 for all cell lines and a 1:1 mix of both guides per gene, with recovery in T25 flasks. All three target genes (GP100, NY-ESO-1, PRAME) were targeted in all three cell lines (A375, FM3, FM93/2). GP100 showed no significant change across the cell lines, NY-ESO-1 showed no clear change in staining, and the PRAME staining suggested knockouts in both FM93/2 and A375 (\cref{fig:stain-4nov}). The \ac{TIDE} analysis of the Sanger sequencing showed a maximal indel frequency of \qty{1.1}{\percent} (\cref{fig:ko-tide}).
 
-\begin{figure}[H]
+\begin{figure}[!htb] % floats instead of H, so the text fills the page before it
     \centering
     \includegraphics[width=\textwidth]{figures/intracellular_stain_4nov.pdf}
     \caption[Intracellular antigen stains of the round~1 knockout pools.]{Intracellular antigen stains of the round~1 knockout pools. Antibody signal against mCherry on single cells of unedited (WT) and KO cells of each line, after the FlowAI, cell and single-cell gates. Rows: anti-GP100 and anti-PRAME (Alexa Fluor 647, 1:500) and anti-NY-ESO-1 (FITC, 1:200). Lines show the quadrant gates set in FlowJo, whose thresholds differ between the cell lines; numbers give the percentage of single cells in each quadrant. Each contour line encloses a further \qty{5}{\percent} of the events; events outside the outermost line are drawn as dots. One well per condition; \cref{app:stain} lists the 1:5000 wells and the median signals.}
